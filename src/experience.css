@@ -1,0 +1,764 @@
+/* 05 · Experience · The Career Reel. Desktop sizes are reference pixels scaled by --r (about.css). */
+.experience {
+  --motion: cubic-bezier(0.2, 0.88, 0.27, 1.1);
+  position: relative;
+  height: max(100svh, 640px);
+  scroll-snap-align: start;
+}
+.experience h2 {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--r) * 82);
+  top: calc(var(--r) * 92);
+  width: calc(var(--r) * 960);
+  height: calc(var(--r) * 153);
+  margin: 0;
+}
+.experience h2 svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--blue);
+  transform: skewX(-11deg);
+  mask-image: var(--ink);
+  mask-size: 385px;
+}
+.experience h2 text {
+  font-family: Anton, Impact, sans-serif;
+  font-size: 2048px;
+  letter-spacing: -30px;
+  font-kerning: none;
+}
+.exMarks > * {
+  position: absolute;
+  pointer-events: none;
+}
+.exBrush {
+  z-index: 4;
+  left: calc(var(--r) * 400);
+  top: calc(var(--r) * 236);
+  width: calc(var(--r) * 640);
+  height: calc(var(--r) * 42);
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 6;
+  stroke-linecap: round;
+  mask-image: var(--ink);
+}
+.exBrush path {
+  stroke-dasharray: 1;
+  animation: draw 0.6s 0.2s ease-out both;
+}
+.exBrush path + path {
+  animation-delay: 0.7s;
+  animation-duration: 0.35s;
+}
+.exBurst {
+  left: calc(var(--r) * 1140);
+  top: calc(var(--r) * 152);
+  width: calc(var(--r) * 130);
+  translate: -50% -50%;
+  color: var(--red);
+  overflow: visible;
+  mask-image: var(--ink);
+}
+.exCross {
+  left: calc(var(--r) * 15);
+  top: calc(var(--r) * 100);
+  width: calc(var(--r) * 40);
+}
+.experience .corner.tr {
+  right: calc(var(--r) * 27);
+  top: calc(var(--r) * 111);
+}
+
+/* Artboard: 1000 × 620 units */
+.reelArt {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--r) * 30);
+  top: calc(var(--r) * 268);
+  width: calc(var(--r) * 1000);
+  aspect-ratio: 1000 / 620;
+  transform-origin: 66% 30%;
+}
+.filmStrip {
+  position: absolute;
+  left: 9.5%;
+  top: 0;
+  width: 90%;
+  aspect-ratio: 1510 / 1041;
+}
+.filmStrip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(calc(var(--r) * 8) calc(var(--r) * 20) calc(var(--r) * 14) #6b3a1652);
+  user-select: none;
+}
+/* frames.svg sits exactly on the film, same box, no cropping */
+.frames {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.frames .hit {
+  fill: transparent;
+  stroke: none;
+  pointer-events: all;
+  cursor: pointer;
+}
+.frames .ring {
+  stroke: #ff480a;
+  stroke-width: 10;
+  stroke-dasharray: 1;
+  animation: draw 0.26s linear both;
+  filter: drop-shadow(0 0 2px #ff480a66);
+}
+.frames .focusRing {
+  stroke: var(--blue);
+  stroke-width: 13;
+  stroke-dasharray: 26 16;
+}
+.frameButton {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.reelShadow {
+  position: absolute;
+  left: 5%;
+  top: 54%;
+  width: 47%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #5b2f1055, #5b2f1022 60%, transparent);
+  filter: blur(calc(var(--r) * 8));
+  pointer-events: none;
+}
+/* The tilt and squash stay on the wrapper so the reel spins in its own plane */
+.reelTilt {
+  position: absolute;
+  left: 2.4%;
+  top: 0.5%;
+  width: 47.5%;
+  aspect-ratio: 1;
+  transform: rotate(-6deg) scaleY(0.92);
+}
+.reel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.reel:active {
+  cursor: grabbing;
+}
+.reel img {
+  width: 100%;
+  height: 100%;
+  transform-origin: 49.3% 49.2%;
+  transition: rotate 0.65s cubic-bezier(0.25, 0.9, 0.3, 1.05);
+  filter: drop-shadow(calc(var(--r) * 3) calc(var(--r) * 6) calc(var(--r) * 6) #4a24093d);
+  user-select: none;
+}
+.reel img.spinning {
+  transition: none;
+}
+.ticks {
+  position: absolute;
+  left: 44.5%;
+  top: 3%;
+  width: 6%;
+  color: var(--red);
+  pointer-events: none;
+}
+.spinMe {
+  position: absolute;
+  left: 0.3%;
+  top: -1.5%;
+  margin: 0;
+  font: 600 calc(var(--r) * 42) / 1 var(--hand);
+  rotate: -14deg;
+  pointer-events: none;
+}
+.spinMe svg {
+  width: calc(var(--r) * 52);
+  margin: calc(var(--r) * 2) 0 0 calc(var(--r) * 30);
+  overflow: visible;
+}
+
+/* Role */
+.roleCol {
+  position: absolute;
+  z-index: 3;
+  left: calc(100% - var(--r) * 534);
+  top: calc(var(--r) * 270);
+  width: calc(var(--r) * 512);
+}
+.roleText {
+  position: relative;
+}
+.roleText > :not(.fx) {
+  animation: roleIn 0.42s 0.16s var(--motion) both;
+}
+@keyframes roleIn {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--r) * 10);
+  }
+}
+.experience .meta {
+  display: flex;
+  gap: calc(var(--r) * 24);
+  margin: 0;
+  font: 500 calc(var(--r) * 23) / 1 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.roleCol h3 {
+  margin: calc(var(--r) * 16) 0 0 calc(var(--r) * -3);
+  font-size: calc(var(--r) * var(--fit, 76));
+  line-height: 1;
+  font-weight: 860;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+.roleCol h3 span {
+  color: var(--red);
+}
+.company {
+  margin: calc(var(--r) * 10) 0 0;
+  font-size: calc(var(--r) * 35);
+  letter-spacing: -0.03em;
+}
+.company strong {
+  color: var(--blue);
+  font-weight: 800;
+}
+.summary {
+  margin: calc(var(--r) * 14) 0 0;
+  font-size: calc(var(--r) * 31);
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  font-weight: 430;
+}
+.roleText hr {
+  margin: calc(var(--r) * 22) 0 0;
+  border: 0;
+  border-top: 2px solid var(--black);
+}
+.proof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: calc(var(--r) * 16);
+}
+.proof p {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+}
+.proof p + p {
+  border-left: 2px solid var(--black);
+}
+.proof strong {
+  font: 400 calc(var(--r) * var(--fit, 100)) / 1.04 Anton, Impact, sans-serif;
+  color: var(--blue);
+  transform: skewX(-9deg);
+  mask-image: var(--ink);
+  mask-size: 300px;
+}
+.proof span {
+  font-size: calc(var(--r) * 28);
+  letter-spacing: -0.02em;
+}
+.roleActions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 22);
+  margin-top: calc(var(--r) * 30);
+}
+.roleCol .pill {
+  font-size: calc(var(--r) * 29.5);
+  min-height: max(44px, calc(var(--r) * 56));
+  padding: 0 calc(var(--r) * 34);
+}
+.details {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-weight: 750;
+  font-size: calc(var(--r) * 24);
+  border-bottom: 2px solid;
+}
+.details svg {
+  width: 1em;
+  height: 1em;
+}
+.details:hover {
+  color: var(--blue);
+}
+
+/* Title transitions: shutter, diagonal wipe, cobalt push */
+@property --blade {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.fx {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--r) * -10) calc(var(--r) * -14);
+  pointer-events: none;
+}
+.fx-software .fx {
+  background: repeating-linear-gradient(#1f1d1d 0 var(--blade), #0000 var(--blade) 12.5%);
+  animation: shutter 0.55s ease-in-out both;
+}
+.fx-software > :not(.fx) {
+  animation-name: roleIn, mono;
+}
+@keyframes shutter {
+  from {
+    --blade: 12.5%;
+  }
+  to {
+    --blade: 0%;
+  }
+}
+@keyframes mono {
+  from {
+    filter: grayscale(1);
+  }
+}
+.fx-full-stack .fx {
+  background: linear-gradient(115deg, #0000 33%, #cb281d 33% 66%, #0000 66%) 100% 0 / 300% 100%;
+  animation: wipe 0.6s ease-in-out both;
+}
+@keyframes wipe {
+  to {
+    background-position: 0 0;
+  }
+}
+.fx-data {
+  overflow: clip;
+  overflow-clip-margin: calc(var(--r) * 20);
+}
+.fx-data .fx {
+  background: var(--blue);
+  animation: push 0.62s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+.fx-data > :not(.fx) {
+  animation-name: roleIn, zoomIn;
+}
+@keyframes push {
+  0% {
+    transform: translateX(-102%);
+  }
+  45% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(102%);
+  }
+}
+@keyframes zoomIn {
+  from {
+    scale: 1.06;
+  }
+}
+
+/* Inline details */
+.roleDetail {
+  position: relative;
+  max-height: calc(var(--r) * 548);
+  overflow: auto;
+  padding: calc(var(--r) * 22) calc(var(--r) * 24);
+  background:
+    linear-gradient(#fbf6eded, #fbf6eded),
+    var(--paper);
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  box-shadow: 0 calc(var(--r) * 14) calc(var(--r) * 30) #4a2a1126;
+  animation: roleIn 0.3s var(--motion) both;
+}
+.roleDetail h3 {
+  --fit: 46;
+  margin-top: calc(var(--r) * 10);
+  white-space: normal;
+}
+.roleDetail .meta {
+  font-size: max(12px, calc(var(--r) * 17));
+  flex-wrap: wrap;
+  padding-right: 48px;
+  line-height: 1.3;
+}
+.roleDetail .company {
+  font-size: calc(var(--r) * 26);
+  margin-top: 4px;
+}
+.closeDetail {
+  position: absolute;
+  top: calc(var(--r) * 12);
+  right: calc(var(--r) * 12);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--black);
+  color: white;
+}
+.closeDetail:hover {
+  background: var(--blue);
+}
+.stillWindow {
+  margin-top: calc(var(--r) * 14);
+  aspect-ratio: 3 / 1;
+  border-radius: 8px;
+  background: url(/experience/stills.webp) 0 0 / 100% 300% no-repeat;
+}
+.stillNote {
+  margin: 4px 0 0;
+  font: 500 max(11px, calc(var(--r) * 13)) / 1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.roleDetail ul {
+  margin: calc(var(--r) * 12) 0 0;
+  padding-left: 1.1em;
+  font-size: max(15px, calc(var(--r) * 21));
+  line-height: 1.3;
+}
+.roleDetail li + li {
+  margin-top: 0.4em;
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: calc(var(--r) * 14) 0 0;
+}
+.stack span {
+  border: 1.5px solid var(--black);
+  border-radius: 30px;
+  padding: 4px 10px;
+  font: 500 max(12px, calc(var(--r) * 15)) / 1.2 var(--mono);
+}
+.proof.compact strong {
+  font-size: calc(var(--r) * 50);
+}
+.proof.compact span {
+  font-size: max(13px, calc(var(--r) * 19));
+}
+.roleDetail .pill {
+  margin-top: calc(var(--r) * 16);
+}
+
+/* Sound and timeline */
+.reelSound {
+  position: absolute;
+  z-index: 3;
+  right: calc(var(--r) * 24);
+  top: calc(var(--r) * 828);
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 44px;
+  padding: 0 6px;
+  font: 500 calc(var(--r) * 18) / 1 var(--mono);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.reelSound svg {
+  width: 1.6em;
+  height: 1.6em;
+  stroke-width: 1.7;
+}
+.reelSound:hover,
+.reelSound[aria-pressed='true'] {
+  color: var(--blue);
+}
+.timeline {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--r) * 22);
+  right: calc(var(--r) * 22);
+  top: calc(var(--r) * 876);
+  bottom: 0;
+  border-top: 2px solid var(--black);
+}
+.play {
+  position: absolute;
+  left: calc(var(--r) * 13);
+  top: calc(var(--r) * 30);
+  width: max(44px, calc(var(--r) * 62));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--black);
+  color: white;
+  transition: transform 0.2s;
+}
+.play svg {
+  width: 44%;
+  height: 44%;
+  fill: currentColor;
+}
+.play:hover {
+  background: var(--blue);
+}
+.play:active {
+  transform: scale(0.94);
+}
+.track {
+  --head: 0.6667;
+  position: absolute;
+  left: calc(var(--r) * 105);
+  right: calc(var(--r) * 2);
+  top: calc(var(--r) * 16);
+  height: calc(var(--r) * 76);
+}
+.ruler {
+  height: calc(var(--r) * 16);
+  background:
+    repeating-linear-gradient(90deg, var(--black) 0 1.5px, #0000 1.5px calc(var(--r) * 80)) 0 0 / 100% 100%,
+    repeating-linear-gradient(90deg, var(--black) 0 1px, #0000 1px calc(var(--r) * 16)) 0 100% / 100% 55% no-repeat;
+  opacity: 0.85;
+}
+.reelTabs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--r) * 30);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.reelTabs button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 16);
+  min-height: max(44px, calc(var(--r) * 44));
+  padding: 0 calc(var(--r) * 38);
+  border: 2px solid #2a2522;
+  border-radius: 6px;
+  background: #f6eee2;
+  font: 700 calc(var(--r) * 22) / 1 var(--mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.reelTabs button + button {
+  margin-left: -2px;
+}
+.reelTabs button:hover {
+  background: #eee2ff;
+}
+.reelTabs button[aria-selected='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: white;
+}
+.reelTabs button:focus-visible {
+  outline-offset: 3px;
+  z-index: 1;
+}
+.playhead {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--head) * 100%);
+  top: calc(var(--r) * -8);
+  width: 44px;
+  height: calc(var(--r) * 86);
+  min-height: 44px;
+  translate: -50% 0;
+  cursor: ew-resize;
+  touch-action: none;
+  transition: left 0.25s ease-out;
+}
+.scrubbing .playhead {
+  transition: none;
+}
+.playhead i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--r) * 4);
+  min-width: 3px;
+  translate: -50% 0;
+  background: var(--red);
+}
+.playhead i:before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(var(--r) * 30);
+  height: calc(var(--r) * 22);
+  min-width: 18px;
+  min-height: 13px;
+  translate: -50% 0;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.playhead:focus-visible {
+  outline-offset: 0;
+  border-radius: 8px;
+}
+
+/* Narrow screens: art, then the timeline, then the role */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .experience {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--head) + 18px) 5cqw 28px;
+  }
+  .experience h2 {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 92%;
+    height: 15cqw;
+    margin-left: 3%;
+  }
+  .exBrush {
+    left: 30%;
+    top: calc(var(--head) + 18px + 15cqw);
+    width: 60%;
+    height: 4cqw;
+  }
+  .exBurst {
+    left: auto;
+    right: -4cqw;
+    top: calc(var(--head) + 10px);
+    width: 14cqw;
+    translate: 0 0;
+  }
+  .exCross,
+  .experience .corner,
+  .ticks {
+    display: none;
+  }
+  .reelArt {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin-top: 12cqw;
+    order: 1;
+  }
+  .spinMe {
+    font-size: 6cqw;
+    top: -9%;
+  }
+  .timeline {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    order: 2;
+    margin-top: 6cqw;
+    height: 92px;
+  }
+  .play {
+    left: 0;
+    top: 26px;
+    width: 52px;
+  }
+  .track {
+    left: 64px;
+    right: 0;
+    top: 12px;
+    height: 74px;
+  }
+  .ruler {
+    height: 10px;
+  }
+  .reelTabs {
+    top: 20px;
+  }
+  .reelTabs button {
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 4px;
+    font-size: 15px;
+  }
+  .reelTabs span {
+    display: none;
+  }
+  .playhead {
+    top: 2px;
+    height: 70px;
+  }
+  .roleCol {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    order: 3;
+    margin-top: 7cqw;
+  }
+  .experience .meta {
+    font-size: max(12px, calc(var(--r) * 23));
+  }
+  .company {
+    font-size: max(18px, calc(var(--r) * 35));
+  }
+  .summary {
+    font-size: max(17px, calc(var(--r) * 31));
+  }
+  .proof span {
+    font-size: max(15px, calc(var(--r) * 28));
+  }
+  .roleCol .pill {
+    font-size: 17px;
+    min-height: 50px;
+    padding: 0 22px;
+  }
+  .details {
+    font-size: 16px;
+  }
+  .roleDetail {
+    max-height: none;
+    padding: 18px;
+  }
+  .roleDetail .company {
+    font-size: 17px;
+  }
+  .reelSound {
+    position: relative;
+    right: auto;
+    top: auto;
+    order: 4;
+    align-self: flex-end;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx {
+    display: none;
+  }
+  .reel img {
+    transition: none;
+  }
+}

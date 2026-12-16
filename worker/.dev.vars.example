@@ -1,0 +1,7 @@
+# Only use keys for accounts with free-tier access and no paid billing.
+# Set this to true only when ready for live local questions.
+RADIO_ENABLED=false
+GROQ_API_KEY=
+OPENROUTER_API_KEY=
+GEMINI_API_KEY=
+QUOTA_SECRET=

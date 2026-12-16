@@ -1,0 +1,904 @@
+/* 06 · Certifications · The Credential Archive. Desktop sizes are reference pixels scaled by --r (about.css). */
+.certs {
+  --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+  position: relative;
+  height: max(100svh, 640px);
+  overflow: clip;
+  scroll-snap-align: start;
+}
+.certs h2 {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--r) * 100);
+  top: calc(var(--r) * 98);
+  width: calc(var(--r) * 1240);
+  height: calc(var(--r) * 143);
+  margin: 0;
+}
+.certs h2 svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--blue);
+  transform: skewX(-11deg);
+  mask-image: var(--ink);
+  mask-size: 385px;
+}
+.certs h2 text {
+  font-family: Anton, Impact, sans-serif;
+  font-size: 2048px;
+}
+.crMarks > * {
+  position: absolute;
+  pointer-events: none;
+}
+.crBrush {
+  z-index: 4;
+  left: calc(var(--r) * 175);
+  top: calc(var(--r) * 232);
+  width: calc(var(--r) * 1060);
+  height: calc(var(--r) * 58);
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 6;
+  stroke-linecap: round;
+  mask-image: var(--ink);
+}
+.crBrush path {
+  stroke-dasharray: 1;
+  animation: draw 0.7s 0.2s ease-out both;
+}
+.crBrush path + path {
+  animation-delay: 0.8s;
+  animation-duration: 0.4s;
+}
+.crStar {
+  left: calc(var(--r) * 1356);
+  top: calc(var(--r) * 100);
+  width: calc(var(--r) * 106);
+  color: var(--red);
+  overflow: visible;
+}
+.crCount {
+  left: calc(var(--r) * 1446);
+  top: calc(var(--r) * 166);
+  margin: 0;
+  font: 500 calc(var(--r) * 54) / 1 var(--hand);
+  rotate: -6deg;
+}
+.crCross {
+  left: calc(var(--r) * 15);
+  top: calc(var(--r) * 98);
+  width: calc(var(--r) * 40);
+}
+
+/* The folder: an artboard 1000 units wide; 1cqw = 10 units */
+.crArt {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: calc(var(--r) * 260);
+  width: calc(var(--r) * 1000);
+  aspect-ratio: 1000 / 740;
+  container-type: inline-size;
+  /* Own layer: otherwise animations elsewhere on the page re-raster the full sprite sheets every frame */
+  will-change: transform;
+}
+.crArt > svg,
+.crCard,
+.crClipSlot {
+  position: absolute;
+}
+.crLining {
+  position: absolute;
+  z-index: 1;
+  inset: -2% 8% 0 -9%;
+  clip-path: polygon(0 0, 9% 0, 28% 14%, 86% 25%, 93% 72%, 93% 87%, 17% 100%, 0 42%);
+  background: #0a21a6;
+}
+.crBack {
+  position: absolute;
+  width: 149%;
+  left: -16%;
+  top: -29%;
+}
+.crLining::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(107deg, transparent 14%, #05123d8c 14.6%, #5574fd88 14.9%, #02063f65 15.2%, #00003888 22%, #02063fa6 22.3%, #658aff7a 22.6%, transparent 23%),
+              linear-gradient(100deg, transparent, #01002c61 78%, #000228);
+}
+.crStack {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  clip-path: polygon(0 -40%, 105% -40%, 105% 53%, 89% 63%, 89% 82%, 0 98%);
+}
+.crPocket {
+  z-index: 25;
+  left: 8%;
+  top: 52cqw;
+  width: 96%;
+  transform-origin: top left;
+  rotate: -6deg;
+  aspect-ratio: 617 / 206;
+  filter: drop-shadow(0 -0.35cqw 0.4cqw #1a09404a) drop-shadow(1.3cqw 1.9cqw 1.2cqw #3c18095e);
+  pointer-events: none;
+}
+.crCard {
+  width: var(--card-width);
+  aspect-ratio: 455 / 477;
+  container-type: inline-size;
+  transform-origin: 50% 0;
+  transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--rot)) skewX(var(--skew, 0deg)) scaleY(var(--sy, 1));
+  translate: 0 var(--drop, 0%);
+  will-change: transform;
+  transition:
+    left .4s ease, top .4s ease,
+    transform 0.45s var(--spring),
+    translate 0.19s ease-in;
+  cursor: pointer;
+}
+/* Warm, narrow contact shadow (static) */
+.crCard > .crSheet {
+  filter: drop-shadow(.6cqw .5cqw .35cqw #3c16034f) drop-shadow(2cqw 1.8cqw 1.7cqw #40180447);
+}
+/* Lift shadow: widens as the card comes up, without re-rastering the card */
+.crCard::before {
+  content: '';
+  position: absolute;
+  inset: 10% 6% 0 6%;
+  border-radius: 6%;
+  background: #4a240b;
+  filter: blur(18px);
+  opacity: calc(var(--lift, 0) * 0.5);
+  transform: translate(calc(var(--lift, 0) * 4%), calc(var(--lift, 0) * 9%)) scale(calc(1 + var(--lift, 0) * 0.1));
+  pointer-events: none;
+}
+.crCard.front {
+  cursor: default;
+}
+.crCard.grabbed {
+  transition: translate 0.19s ease-in;
+}
+.crCard.sinking {
+  --drop: 26%;
+}
+.crCard.rising {
+  animation: crRise 0.42s var(--spring);
+}
+@keyframes crRise {
+  from {
+    translate: 0 22%;
+  }
+}
+.crCard:not(.front):hover {
+  --drop: -2.5%;
+  transition: translate 0.2s ease-out;
+}
+.crCard.crOut {
+  visibility: hidden;
+}
+.crSheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.crTabNo {
+  position: absolute;
+  left: 85%;
+  top: 5%;
+  translate: -50% -50%;
+  font: 800 7.6cqw / 1 'DM Sans Variable', sans-serif;
+  letter-spacing: -0.02em;
+}
+.crCard:not(.front) .crTabNo {
+  left: 89%;
+  top: 5%;
+  font-size: 6.2cqw;
+  font-weight: 950;
+}
+.crCard .crIssuer {
+  position: absolute;
+  left: 6.2%;
+  top: 15.2%;
+  height: 8%;
+  mix-blend-mode: multiply;
+}
+.crCard[data-tab="03"] .crIssuer { filter: grayscale(1) contrast(1.65); }
+.crCard[data-brand="honoris"] .crIssuer {
+  height: 9%;
+  top: 13.8%;
+}
+.crTitle {
+  position: absolute;
+  left: 6.3%;
+  top: 24.5%;
+  font-size: 12.25cqw;
+  line-height: .95;
+  font-weight: 950;
+  letter-spacing: -.068em;
+  white-space: nowrap;
+}
+.crCard[data-tab="04"] .crTitle { font-size: 11.4cqw; }
+.crCard[data-tab="05"] .crTitle { font-size: 11.7cqw; }
+.crSeal {
+  position: absolute;
+  left: 80%;
+  top: 81%;
+  width: 28%;
+  aspect-ratio: 554 / 545;
+  translate: -50% -50%;
+  filter: drop-shadow(0 0.4cqw 0.4cqw #3a1d0a40);
+  overflow: hidden;
+}
+.crShine {
+  transform: rotate(24deg) translateX(calc((var(--shine, 0.3) - 0.5) * 760px));
+  transition: transform 0.18s ease-out;
+  mix-blend-mode: screen;
+}
+.crHandle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1%;
+  height: 96%;
+  border-radius: 3cqw;
+  cursor: grab;
+  touch-action: none;
+}
+.crCard.grabbed .crHandle {
+  cursor: grabbing;
+}
+.crHandle:focus-visible {
+  outline-offset: -4px;
+}
+.crTabHit {
+  position: absolute;
+  left: 81%;
+  width: 17%;
+  top: -1%;
+  height: 12%;
+}
+.crTabHit::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc(50% - 22px));
+}
+.crClipSlot {
+  z-index: 27;
+  width: var(--card-width);
+  aspect-ratio: 455 / 477;
+  transform-origin: 50% 0;
+  rotate: var(--rot);
+  pointer-events: none;
+  transition:
+    left 0.4s var(--spring),
+    top 0.4s var(--spring),
+    rotate 0.4s var(--spring);
+}
+.crClip {
+  position: absolute;
+  left: 14%;
+  top: -19%;
+  width: 40%;
+  aspect-ratio: 582 / 503;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0.3cqw 0.8cqw 0.6cqw #3a1d0a55);
+  transition: transform 0.4s var(--spring);
+}
+.crClipSlot.open .crClip {
+  transform: translateY(-4%) rotate(-7deg) scaleY(1.04);
+}
+.crPull {
+  position: absolute;
+  z-index: 30;
+  left: 38.5%;
+  top: 1.6cqw;
+  margin: 0;
+  font: 600 4.4cqw / 1 var(--hand);
+  rotate: -14deg;
+  pointer-events: none;
+}
+.crPull svg {
+  display: block;
+  width: 5cqw;
+  margin: 0.4cqw 0 0 5cqw;
+  overflow: visible;
+}
+.crTicks {
+  position: absolute;
+  z-index: 30;
+  left: 55.5%;
+  top: 1.2cqw;
+  width: 5.5%;
+  color: var(--red);
+  pointer-events: none;
+}
+
+/* Index */
+.crSide {
+  position: absolute;
+  z-index: 3;
+  left: calc(100% - var(--r) * 583);
+  top: calc(var(--r) * 301);
+  width: calc(var(--r) * 545);
+}
+.crLabel {
+  margin: 0;
+  font: 500 calc(var(--r) * 22) / 1 var(--mono);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+.crIndex {
+  margin: calc(var(--r) * 20) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--black);
+}
+.crIndex li {
+  border-bottom: 1.5px solid var(--black);
+}
+.crIndex button {
+  display: grid;
+  grid-template-columns: calc(var(--r) * 72) 1fr auto;
+  align-items: start;
+  width: 100%;
+  min-height: 44px;
+  padding: calc(var(--r) * 15) 0 calc(var(--r) * 13);
+  text-align: left;
+}
+.crNo {
+  padding-top: calc(var(--r) * 6);
+  font: 500 calc(var(--r) * 24) / 1 var(--mono);
+}
+.crRowText b {
+  position: relative;
+  display: block;
+  font-size: calc(var(--r) * 35);
+  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  transition: color 0.2s;
+}
+.crRowText > span {
+  display: block;
+  margin-top: calc(var(--r) * 4);
+  font-size: calc(var(--r) * 22);
+  letter-spacing: -0.01em;
+}
+.crIndex button[aria-current] b {
+  color: var(--blue);
+  font-size: 1.1em;
+  line-height: .99;
+}
+.crRowText { font-size: calc(var(--r) * 35); }
+.crIndex button:hover b {
+  color: var(--blue);
+}
+.crMark {
+  position: absolute;
+  left: 39%;
+  bottom: calc(var(--r) * -12);
+  width: 56%;
+  height: calc(var(--r) * 14);
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.crMark path {
+  stroke-dasharray: 1;
+  animation: draw 0.4s ease-out both;
+}
+.crArrow {
+  width: calc(var(--r) * 32);
+  height: calc(var(--r) * 32);
+  margin-top: calc(var(--r) * 4);
+  stroke-width: 2.2;
+  transition: transform 0.2s;
+}
+.crIndex button:hover .crArrow {
+  transform: translate(2px, -2px);
+}
+.crActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--r) * 12) calc(var(--r) * 26);
+  margin-top: calc(var(--r) * 26);
+}
+.aboutView[data-section="Certifications"] .mfRadio {
+  bottom: calc(4svh + env(safe-area-inset-bottom));
+}
+.aboutView[data-section="Certifications"] .mfLaunch {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+}
+.aboutView[data-section="Certifications"] .mfLaunch img { width: 62px; left: -5px; bottom: 1px; }
+.aboutView[data-section="Certifications"] .mfLaunch :is(b,.mfWave) { display: none; }
+@media (min-width: 761px) and (min-aspect-ratio: 9/10) {
+  .crActions { margin-left: calc(var(--r) * 58); }
+}
+.crActions .pill,
+.crReadActions .pill {
+  font-size: calc(var(--r) * 28);
+  min-height: max(44px, calc(var(--r) * 56));
+  padding: 0 calc(var(--r) * 34);
+}
+
+/* Reading position */
+.crStage {
+  position: absolute;
+  z-index: 60;
+  inset: 0;
+  background: linear-gradient(#faf2e6ed, #faf2e6ed), var(--paper);
+  animation: crFade 0.25s ease-out both;
+}
+/* The nav stays usable above the reading view */
+.aboutView:has(.certs.isReading) header {
+  z-index: 61;
+}
+.certs.isReading :is(.crSide, .crStack) { visibility: hidden; }
+@keyframes crFade {
+  from {
+    opacity: 0;
+  }
+}
+.crReadWrap {
+  will-change: transform;
+  scroll-margin-top: calc(var(--head) + 12px);
+  position: absolute;
+  left: calc(var(--r) * 54);
+  top: calc(var(--r) * 220);
+  width: calc(var(--r) * 831);
+  perspective: 1800px;
+}
+.crReadWrap::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 6%;
+  bottom: -4%;
+  height: 12%;
+  border-radius: 50%;
+  background: #5a2c0e40;
+  filter: blur(14px);
+}
+.crRead {
+  position: relative;
+  aspect-ratio: 792 / 612;
+  transform-style: preserve-3d;
+  transition: rotate 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.crRead.flipped {
+  rotate: y 180deg;
+}
+.crFace {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  backface-visibility: hidden;
+}
+.crBackFace {
+  transform: rotateY(180deg);
+}
+.crFace {
+  overflow: hidden;
+  border-radius: .7cqw;
+  background: #fff9ef;
+  box-shadow: 0 .25cqw .25cqw #5e381f48, 1.2cqw 2cqw 4cqw #592a1433;
+}
+.crFace::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: .075;
+  pointer-events: none;
+}
+.crRead { --accent: var(--blue); --stock: #d6e1fe; }
+.crRead[data-tab="02"] { --stock: #e4cefa; }
+.crRead[data-brand="redhat"] { --accent: #c30c05; --stock: #ffe1bc; }
+.crRead[data-brand="honoris"] { --accent: #852335; --stock: #ffe897; }
+.crBorder {
+  position: absolute;
+  inset: 1.8%;
+  border: .32cqw double var(--accent);
+  outline: .11cqw solid var(--accent);
+  outline-offset: .48cqw;
+  opacity: .58;
+}
+.crFace .crIssuer {
+  position: absolute;
+  top: 10%;
+  left: 7%;
+  height: 10.5%;
+  mix-blend-mode: multiply;
+}
+.crAward, .crIssued, .crRecipient span {
+  font: 500 2.2cqw/1.15 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.crAward {
+  position: absolute;
+  top: 12%;
+  right: 8%;
+  color: var(--accent);
+}
+.crRecipient {
+  position: absolute;
+  left: 7%;
+  top: 29%;
+}
+.crRecipient span { display: block; }
+.crRecipient strong {
+  display: block;
+  font-size: 6.65cqw;
+  letter-spacing: -.06em;
+  line-height: 1.16;
+  font-weight: 900;
+}
+.crCourse {
+  position: absolute;
+  top: 51%;
+  left: 7%;
+  width: 60%;
+  font-size: 4.25cqw;
+  line-height: 1.02;
+  color: var(--accent);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.crIssued {
+  position: absolute;
+  left: 7%;
+  bottom: 25%;
+  font-size: 2cqw;
+}
+.crFront .crSeal { width: 18%; left: 82%; top: 69%; }
+.crWaves, .crMesh {
+  position: absolute;
+  width: 100%;
+  height: 20%;
+  bottom: 0;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+[data-tab="02"] .crWaves { transform: scaleX(-1); }
+[data-brand="ibm"] .crFront::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 6%;
+  width: 24%;
+  height: 87%;
+  clip-path: polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);
+  background: repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 3px), var(--stock);
+  border-inline: .1cqw solid #07188133;
+}
+[data-brand="ibm"] .crAward {
+  text-align: center;
+  width: 20%;
+  font-size: 2.1cqw;
+}
+[data-brand="ibm"] .crFront .crSeal { top: 54%; width: 19%; }
+.crPlatform {
+  position: absolute;
+  top: 54%;
+  left: 82%;
+  transform: translate(-50%,-50%);
+  font-weight: 900;
+  font-size: 3.1cqw;
+  letter-spacing: -.055em;
+}
+[data-brand="redhat"] .crFront::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(#63000055 0 25%,transparent 25% 50%) 0 0/6cqw 6cqw,linear-gradient(90deg,#9c0000,#e01000 40%,#cd0000);
+  clip-path: polygon(0 0,100% 0,100% 13%,0 13%,0 93%,100% 93%,100% 100%,0 100%);
+}
+[data-brand="redhat"] .crBorder {
+  inset: 16% 0 10%;
+  background: url(/certs/redhat.png) left center / 300% auto no-repeat;
+  opacity: .055;
+  mix-blend-mode: multiply;
+  border: none;
+  outline: none;
+}
+[data-brand="redhat"] .crAward {
+  color: white;
+  inset: 4% 0 auto;
+  text-align: center;
+  font-size: 2.85cqw;
+  font-weight: 700;
+}
+[data-brand="redhat"] .crFront .crIssuer {
+  top: 20%;
+  height: 9.5%;
+}
+[data-brand="redhat"] .crRecipient { top: 36%; }
+[data-brand="redhat"] .crCourse { top: 56%; }
+[data-brand="redhat"] .crIssued { bottom: 14%; }
+[data-brand="honoris"] .crFace .crIssuer { height: 14%; }
+.crMesh { height: auto; opacity: .64; }
+.crRead[data-brand="honoris"] .crIssued { bottom: 31%; }
+.crMesh circle { fill: var(--accent); }
+.crBackFace {
+  background: linear-gradient(var(--stock) 0 28%, transparent 28%),#fff9ef;
+  border-bottom: .85cqw solid var(--accent);
+}
+.crBackFace .crIssuer { left: auto; right: 6%; top: 8%; }
+.crTopicsTitle, .crTopicsFor, .crTopics {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  margin: 0;
+}
+.crTopicsTitle { top: 7%; font-weight: 900; letter-spacing: -.05em; font-size: 6cqw; }
+.crTopicsFor { top: 34%; font: 500 2.8cqw/1.2 var(--mono); text-transform: uppercase; color: var(--accent); }
+.crTopics {
+  top: 43%;
+  list-style: none;
+  padding: 0;
+  font: 650 5cqw/9.5cqw var(--hand);
+}
+.crTopics li {
+  border-bottom: 1px solid #0b090844;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+}
+.crTopics li::before { content: '✓'; font: 800 3cqw/1 sans-serif; color: var(--accent); }
+.crTopics.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3cqw;
+  font: 650 2.7cqw/1.08 'DM Sans Variable', sans-serif;
+}
+.crTopics.two li { min-height: 8cqw; }
+.crReadInfo {
+  position: absolute;
+  left: calc(var(--r) * 960);
+  top: calc(var(--r) * 233);
+  width: calc(var(--r) * 580);
+}
+.crReadMeta {
+  margin: 0;
+  font: 500 calc(var(--r) * 22) / 1 var(--mono);
+  letter-spacing: 0.12em;
+}
+.crReadInfo h3 {
+  margin: calc(var(--r) * 14) 0 0;
+  font-size: calc(var(--r) * 46);
+  line-height: 1.04;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.crReadInfo dl {
+  margin: calc(var(--r) * 22) 0 0;
+  border-top: 2px solid var(--black);
+}
+.crReadInfo dl > div {
+  display: grid;
+  grid-template-columns: calc(var(--r) * 120) 1fr;
+  align-items: baseline;
+  padding: calc(var(--r) * 10) 0;
+  border-bottom: 1.5px solid #0b090855;
+}
+.crReadInfo dt {
+  font: 500 calc(var(--r) * 15) / 1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.crReadInfo dd {
+  margin: 0;
+  font-size: calc(var(--r) * 25);
+  font-weight: 600;
+}
+.crReadActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--r) * 14);
+  margin-top: calc(var(--r) * 24);
+}
+.crReadActions .pill {
+  font-size: calc(var(--r) * 23);
+  padding: 0 calc(var(--r) * 26);
+}
+.crReadActions .pill.outline {
+  border: 2px solid var(--black);
+}
+.crReturn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  font-weight: 750;
+  font-size: calc(var(--r) * 21);
+  border-bottom: 2px solid;
+}
+.crReturn:hover {
+  color: var(--blue);
+}
+.crReturn svg,
+.crReadActions .pill svg {
+  width: 1em;
+  height: 1em;
+}
+.crNote {
+  margin: calc(var(--r) * 14) 0 0;
+  font: 500 max(11px, calc(var(--r) * 14)) / 1.4 var(--mono);
+  opacity: 0.72;
+}
+
+/* Phones: heading, folder, active controls, then the index */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .certs {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--head) + 18px) 5cqw 28px;
+  }
+  .certs h2 {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 88%;
+    height: 11cqw;
+    margin-left: 2%;
+  }
+  .crBrush {
+    left: 12%;
+    top: calc(var(--head) + 18px + 11cqw);
+    width: 74%;
+    height: 3cqw;
+  }
+  .crStar {
+    left: auto;
+    right: 1cqw;
+    top: calc(var(--head) + 8px);
+    width: 8cqw;
+  }
+  .crCount {
+    left: auto;
+    right: 2cqw;
+    top: calc(var(--head) + 22px + 9cqw);
+    font-size: 6cqw;
+  }
+  .crCross,
+  .certs .corner {
+    display: none;
+  }
+  .crArt {
+    position: relative;
+    top: auto;
+    margin-top: 9cqw;
+    left: -5cqw;
+    width: 95cqw;
+    aspect-ratio: 1000 / 775;
+  }
+  .crPull {
+    font-size: 5cqw;
+    left: 37%;
+  }
+  .crSide {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-top: 2cqw;
+  }
+  .crActions {
+    order: -1;
+    margin: 12px 0 26px;
+    gap: 8px 20px;
+  }
+  .crActions .pill {
+    font-size: 17px;
+    min-height: 50px;
+    padding: 0 22px;
+  }
+  .crLabel {
+    font-size: 13px;
+  }
+  .crIndex {
+    margin-top: 12px;
+  }
+  .crIndex button {
+    grid-template-columns: 38px 1fr auto;
+    min-height: 60px;
+    padding: 12px 0;
+  }
+  .crNo {
+    font-size: 14px;
+    padding-top: 4px;
+  }
+  .crRowText, .crRowText b {
+    font-size: 20px;
+  }
+  .crRowText > span {
+    font-size: 14px;
+  }
+  .crMark {
+    bottom: -9px;
+    height: 10px;
+  }
+  .crArrow {
+    width: 20px;
+    height: 20px;
+  }
+  .crStage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: calc(var(--head) + 16px) 5cqw 28px;
+    overflow: auto;
+  }
+  .crReadWrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(100%, 590px);
+    flex: none;
+  }
+  .crReadInfo {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin-top: 22px;
+  }
+  .crReadMeta {
+    font-size: 13px;
+  }
+  .crReadInfo h3 {
+    font-size: 24px;
+  }
+  .crTopics.two { font-size: max(11px, 2.7cqw); }
+  .crTopics.two li { min-height: 9cqw; }
+  .crIssued, .crRecipient span { font-size: 2.65cqw; }
+  .crRead[data-brand="ibm"] .crAward { font-size: 2.45cqw; }
+  .crReadInfo dl > div {
+    grid-template-columns: 76px 1fr;
+    padding: 8px 0;
+  }
+  .crReadInfo dt {
+    font-size: 11px;
+  }
+  .crReadInfo dd {
+    font-size: 16px;
+  }
+  .crReadActions {
+    gap: 8px 14px;
+  }
+  .crReadActions .pill {
+    font-size: 15px;
+    min-height: 48px;
+    padding: 0 18px;
+  }
+  .crReturn {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crRead,
+  .crCard,
+  .crClip,
+  .crClipSlot {
+    transition: none;
+  }
+}

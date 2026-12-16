@@ -1,0 +1,35 @@
+{
+  "name": "fakir-living-canvas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:radio": "vite --mode radio --host 127.0.0.1 --port 5277 --strictPort",
+    "radio:worker": "wrangler dev --config worker/wrangler.jsonc --local --ip 127.0.0.1 --port 8787",
+    "test:radio": "node --test tests/radio-engine.mjs tests/radio-knowledge.mjs tests/radio-conversation.mjs",
+    "radio:eval": "node scripts/evaluate-radio.mjs",
+    "radio:index": "node --env-file=worker/.dev.vars scripts/index-radio.mjs",
+    "radio:db": "wrangler d1 migrations apply radio-local --local --config worker/wrangler.jsonc",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5",
+    "@fontsource-variable/dm-sans": "^5",
+    "@fontsource/anton": "^5",
+    "@fontsource/ibm-plex-mono": "^5",
+    "lucide-react": "^0.344.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.0",
+    "wrangler": "4.114.0"
+  }
+}

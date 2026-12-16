@@ -1,0 +1,103 @@
+[
+  {
+    "id": "software",
+    "year": 2024,
+    "dates": "Apr – Jul 2024",
+    "title": "Full Stack Developer",
+    "company": "Dislog Group",
+    "type": "Internship",
+    "location": "Bouskoura, Morocco",
+    "color": "#272525",
+    "summary": "I built a debt collection web app and a desktop tool that caught inconsistent driver route assignments.",
+    "details": [
+      "Built the web interface and services for the debt collection workflow.",
+      "Connected the desktop tool to SQL Server to automate route corrections."
+    ],
+    "stack": [
+      "MongoDB",
+      "Express",
+      "React",
+      "Node.js",
+      ".NET",
+      "SQL Server"
+    ],
+    "proof": [
+      [
+        "Web",
+        "Debt collection"
+      ],
+      [
+        "Desktop",
+        "Route checks"
+      ]
+    ],
+    "action": "View responsibilities",
+    "href": null
+  },
+  {
+    "id": "full-stack",
+    "year": 2025,
+    "dates": "Aug 2024 – Jun 2025",
+    "title": "Full Stack Developer",
+    "company": "Freelance",
+    "type": "Remote",
+    "location": "Remote",
+    "color": "#cb281d",
+    "summary": "I built a football jersey store, from the pages shoppers browsed to the services behind them.",
+    "details": [
+      "Built the online storefront in Next.js.",
+      "Developed the back-end services in NestJS and worked remotely between my two internships."
+    ],
+    "stack": [
+      "Next.js",
+      "NestJS",
+      "TypeScript"
+    ],
+    "proof": [
+      [
+        "Next.js",
+        "Storefront"
+      ],
+      [
+        "NestJS",
+        "Back end"
+      ]
+    ],
+    "action": "View responsibilities",
+    "href": null
+  },
+  {
+    "id": "data",
+    "year": 2026,
+    "dates": "Feb – Jul 2026",
+    "title": "Data Scientist",
+    "company": "Dislog Group",
+    "type": "Internship",
+    "location": "Bouskoura, Morocco",
+    "color": "#0818e3",
+    "summary": "I built a sales warehouse, grouped customers by buying habits and trained a model to predict churn.",
+    "details": [
+      "Built a Python pipeline and SQL Server warehouse for more than nine million sales records.",
+      "Used RFM features and K-Means to group customers, trained a churn model and presented the results in Power BI."
+    ],
+    "stack": [
+      "Python",
+      "SQL Server",
+      "XGBoost",
+      "K-Means",
+      "Power BI"
+    ],
+    "proof": [
+      [
+        "9M+",
+        "Sales records"
+      ],
+      [
+        "0.81",
+        "Churn ROC-AUC"
+      ]
+    ],
+    "action": "View project",
+    "href": "#projects/customer-lifetime-value"
+  }
+]

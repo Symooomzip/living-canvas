@@ -1,0 +1,287 @@
+/* First-visit loader: the hero printed like a risograph poster, one ink at a time.
+   Plates sit exactly over the hero's own headline, sun and underline (see Press.tsx). */
+html.pressing {
+  overflow: hidden;
+}
+/* The loader already drew the underline, so the hero's own stroke must not redraw it. */
+html.pressed .hero .underline path {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+.press {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  cursor: progress;
+  --ease: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.pressPaper {
+  position: absolute;
+  inset: 0;
+  background: #faf3e7;
+  transition: opacity 0.7s ease;
+}
+.pressPaper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0.068;
+}
+
+/* A plate prints top to bottom as a roller passes, landing slightly off register. */
+.plate {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  translate: 5px -4px;
+  transition:
+    clip-path 0.55s var(--ease),
+    translate 0.75s var(--ease);
+}
+.plate.on {
+  clip-path: inset(0 0 -1% 0);
+  translate: 0 0;
+}
+.plate::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14vh;
+  top: -14vh;
+  background: linear-gradient(transparent, var(--roll), transparent);
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+.plate.on::after {
+  animation: roller 0.6s var(--ease);
+}
+@keyframes roller {
+  0% {
+    top: -14vh;
+    opacity: 0.55;
+  }
+  100% {
+    top: 100vh;
+    opacity: 0.25;
+  }
+}
+.blue {
+  --roll: #0818e340;
+}
+.orange {
+  --roll: #fc460e3a;
+}
+.black {
+  --roll: #0b090826;
+}
+
+/* Blue: the headline, set exactly as the hero's h1 */
+.pressWord {
+  position: absolute;
+  overflow: visible;
+  fill: var(--blue);
+  mask-image: var(--ink);
+  mask-size: 385px;
+  mask-mode: alpha;
+}
+.pressWord text {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 2048px;
+  letter-spacing: -42px;
+  font-kerning: none;
+}
+
+/* Orange: halftone sun and the underline stroke */
+.pressSun {
+  position: absolute;
+  border-radius: 50%;
+  mask-image: var(--ink);
+  rotate: -12deg;
+}
+.pressUnderline {
+  position: absolute;
+  overflow: visible;
+  color: var(--red);
+  mask-image: var(--ink);
+}
+.pressUnderline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.8s 0.15s ease-out;
+}
+.orange.on .pressUnderline path {
+  stroke-dashoffset: 0;
+}
+
+/* Black: crop marks and registration targets around the sheet */
+.crop {
+  position: absolute;
+  width: 4.2vmin;
+  height: 4.2vmin;
+  --at: 3.4vmin;
+  border: 0 solid var(--black);
+}
+.crop.tl {
+  left: var(--at);
+  top: var(--at);
+  border-width: 1.5px 0 0 1.5px;
+}
+.crop.tr {
+  right: var(--at);
+  top: var(--at);
+  border-width: 1.5px 1.5px 0 0;
+}
+.crop.bl {
+  left: var(--at);
+  bottom: var(--at);
+  border-width: 0 0 1.5px 1.5px;
+}
+.crop.br {
+  right: var(--at);
+  bottom: var(--at);
+  border-width: 0 1.5px 1.5px 0;
+}
+.reg {
+  position: absolute;
+  top: 50%;
+  width: 3.6vmin;
+  aspect-ratio: 1;
+  margin-top: -1.8vmin;
+  border: 1.5px solid var(--black);
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--black), var(--black)) center / 1.5px 160% no-repeat,
+    linear-gradient(var(--black), var(--black)) center / 160% 1.5px no-repeat;
+  overflow: visible;
+}
+.reg.l {
+  left: 1.6vmin;
+}
+.reg.r {
+  right: 1.6vmin;
+}
+
+/* Job ticket, colour bar and counter */
+.pressTicket,
+.pressCount,
+.pressSkip {
+  position: absolute;
+  font: 500 clamp(11px, 0.85vw, 14px) / 1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+.pressTicket {
+  top: calc(3.4vmin + 0.6em);
+  left: calc(3.4vmin + 5.4vmin);
+  display: flex;
+  gap: 2.2em;
+}
+.pressTicket span:not(:first-child)::before {
+  content: '·';
+  margin-right: 2.2em;
+  opacity: 0.5;
+}
+.pressBar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(3.4vmin + 0.4em);
+  translate: -50% 0;
+  display: flex;
+  gap: 6px;
+}
+.pressBar i {
+  width: 22px;
+  height: 14px;
+  border: 1.2px solid #0b090880;
+  background: var(--tone);
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+.pressBar i.on {
+  background-size: 100% 100%;
+}
+.pressBar .blue {
+  --tone: linear-gradient(var(--blue), var(--blue));
+}
+.pressBar .orange {
+  --tone: linear-gradient(var(--red), var(--red));
+}
+.pressBar .black {
+  --tone: linear-gradient(var(--black), var(--black));
+}
+.pressCount {
+  left: calc(3.4vmin + 5.4vmin);
+  bottom: calc(3.4vmin + 0.2em);
+  display: flex;
+  align-items: baseline;
+  gap: 1.1em;
+}
+.pressCount b {
+  font: 400 clamp(34px, 4.4vw, 76px) / 0.8 Anton, Impact, sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+  order: -1;
+}
+.pressSkip {
+  right: calc(3.4vmin + 5.4vmin);
+  bottom: calc(3.4vmin + 0.6em);
+  opacity: 0.55;
+}
+
+/* Trim: the paper falls away and the marks are cut off outward; the inks stay put
+   over their twins in the hero, then dissolve into them. */
+.pressMarks:not(.plate),
+.trimming .plate.black {
+  transition:
+    opacity 0.45s ease,
+    scale 0.7s var(--ease);
+}
+.trimming .pressMarks {
+  opacity: 0;
+  scale: 1.06;
+}
+.trimming .pressPaper {
+  opacity: 0;
+}
+.trimming .plate.blue,
+.trimming .plate.orange {
+  opacity: 0;
+  transition: opacity 0.45s 0.3s ease-in;
+}
+.trimming {
+  pointer-events: none;
+}
+.hurried .pressPaper,
+.hurried .pressMarks {
+  transition-duration: 0.3s;
+}
+.hurried.trimming .plate.blue,
+.hurried.trimming .plate.orange {
+  transition-delay: 0.1s;
+  transition-duration: 0.25s;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .pressTicket {
+    flex-direction: column;
+    gap: 0;
+  }
+  .pressTicket span:not(:first-child)::before {
+    display: none;
+  }
+  .pressSkip {
+    display: none;
+  }
+  .pressBar {
+    left: auto;
+    right: calc(3.4vmin + 5.4vmin);
+    translate: none;
+  }
+}

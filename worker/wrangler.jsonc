@@ -1,0 +1,24 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "mf-radio",
+  "main": "index.ts",
+  "compatibility_date": "2026-07-22",
+  "vars": {
+    "RADIO_ENABLED": "false",
+    "SITE_ORIGIN": "http://127.0.0.1:5277"
+  },
+  "observability": { "enabled": false },
+  "d1_databases": [
+    { "binding": "RADIO_DB", "database_name": "radio-local", "database_id": "00000000-0000-0000-0000-000000000001" }
+  ],
+  // This binding is remote. Local runs deliberately omit it.
+  "env": {
+    "production": {
+      "vars": { "RADIO_ENABLED": "false", "SITE_ORIGIN": "https://mohammed-fakir.vercel.app" },
+      "d1_databases": [
+        { "binding": "RADIO_DB", "database_name": "mf-radio-quota", "database_id": "00000000-0000-0000-0000-000000000000" }
+      ],
+      "ai": { "binding": "AI" }
+    }
+  }
+}

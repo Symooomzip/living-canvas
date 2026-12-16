@@ -1,0 +1,582 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --blue: #0818e3;
+  --red: #fc460e;
+  --black: #0b0908;
+  --ivory: #faf2e6;
+  --hand: 'Caveat Variable', cursive;
+  --mono: 'IBM Plex Mono', monospace;
+  color: var(--black);
+  font-family: 'DM Sans Variable', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  background-image: radial-gradient(ellipse at 40% 70%, #fff9ee, transparent 72%);
+  margin: 0;
+}
+body:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0.068;
+  pointer-events: none;
+  z-index: 0;
+}
+/* Scrollbars: a blue ink stroke on the paper, turning orange when held.
+   Chrome, Edge and Safari use the ::-webkit-scrollbar rules; Firefox, which has no
+   such pseudo-elements, gets the standard colour properties instead. (In Chrome the
+   standard properties would override the custom shape, so they stay Firefox-only.) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #faf3e7;
+  box-shadow: inset 1px 0 #0b090814;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blue);
+  border: 3px solid #faf3e7;
+  border-radius: 12px;
+  min-height: 48px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0611b0;
+}
+::-webkit-scrollbar-thumb:active {
+  background: var(--red);
+}
+::-webkit-scrollbar-corner {
+  background: #faf3e7;
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue) #faf3e7;
+  }
+}
+::selection {
+  background: var(--red);
+  color: white;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid #ff4a11;
+  outline-offset: 4px;
+}
+img,
+svg {
+  display: block;
+}
+svg {
+  flex-shrink: 0;
+}
+.srOnly {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+.home,
+.hero {
+  position: relative;
+  isolation: isolate;
+  margin: auto;
+  overflow: hidden;
+  width: min(100%, 188svh);
+  height: 100svh;
+  min-height: 490px;
+  container-type: size;
+}
+header {
+  position: absolute;
+  top: 0;
+  left: 2.9%;
+  right: 2.7%;
+  height: 8.8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 12;
+}
+.logo {
+  width: 9.7%;
+  transition: transform 0.2s;
+}
+.logo img {
+  width: 100%;
+}
+.logo:hover {
+  transform: rotate(-5deg);
+}
+nav {
+  display: flex;
+  gap: 3.8cqw;
+  font-weight: 720;
+  letter-spacing: -0.048em;
+  font-size: clamp(15px, 1.53cqw, 32px);
+}
+nav a {
+  position: relative;
+  padding: 0.45em 0;
+}
+nav a:before,
+nav a:after {
+  content: '';
+  position: absolute;
+  height: 0.13em;
+  bottom: 0.23em;
+  left: -3%;
+  width: 110%;
+  background: var(--red);
+  transform-origin: left;
+  transform: rotate(-7deg) scaleX(0);
+  transition: transform 0.2s;
+  border-radius: 80%;
+}
+nav a:after {
+  width: 75%;
+  left: 19%;
+  bottom: 0.1em;
+  transition-delay: 0.055s;
+}
+nav a:is(:hover, :focus-visible):before,
+nav a:is(:hover, :focus-visible):after {
+  transform: rotate(-7deg) scaleX(1);
+}
+.pill {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0 1.04em;
+  border-radius: 40em;
+  white-space: nowrap;
+  font-size: clamp(16px, 1.72cqw, 38px);
+  line-height: 1;
+  font-weight: 720;
+  letter-spacing: -0.043em;
+  border: clamp(1.5px, 0.135cqw, 3px) solid transparent;
+  min-height: 2.12em;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.pill svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.5;
+  transition: transform 0.2s;
+}
+.pill.blue {
+  background: var(--blue);
+  color: white;
+}
+.pill.outline {
+  border-color: var(--black);
+}
+.pill.talk {
+  background: var(--black);
+  color: white;
+  font-size: clamp(15px, 1.49cqw, 30px);
+  padding: 0 1.12em;
+}
+.pill:hover {
+  transform: translateY(-3px);
+  background: var(--black);
+  color: white;
+}
+.pill.talk:hover {
+  background: var(--blue);
+}
+.pill:hover svg {
+  transform: translate(12%, 12%);
+}
+.pill.talk:hover svg {
+  transform: translate(12%, -12%);
+}
+.pill:active {
+  transform: scale(0.96);
+}
+.menu {
+  display: none;
+}
+.intro {
+  position: absolute;
+  left: 2.65%;
+  bottom: 2.9%;
+  z-index: 8;
+}
+.intro p {
+  font-size: 2.72cqw;
+  letter-spacing: -0.062em;
+  line-height: 1.09;
+  margin: 0 0 1.9cqh;
+  font-weight: 820;
+}
+.actions {
+  display: flex;
+  gap: 1cqw;
+}
+.shuffle {
+  position: absolute;
+  z-index: 9;
+  bottom: 2.6%;
+  right: 2.4%;
+  font: 500 clamp(14px, 1.26cqw, 27px) var(--mono);
+  letter-spacing: -0.036em;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 1cqh 0.2cqw;
+}
+.shuffle svg {
+  width: 1.5em;
+  height: 1.5em;
+  animation: roll 0.45s ease-out;
+}
+.shuffle:hover {
+  color: var(--blue);
+}
+@keyframes roll {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+.collage {
+  position: absolute;
+  inset: 0;
+  --dx: 0px;
+  --dy: 0px;
+  --motion: cubic-bezier(0.2, 0.88, 0.27, 1.1);
+  pointer-events: none;
+  user-select: none;
+}
+h1 {
+  margin: 0;
+}
+h1 svg {
+  position: absolute;
+  overflow: visible;
+  z-index: 3;
+  fill: var(--blue);
+  mask-image: var(--ink);
+  mask-size: 385px;
+  mask-mode: alpha;
+}
+h1 text {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 2048px;
+  letter-spacing: -42px;
+  font-kerning: none;
+}
+.first {
+  left: 3%;
+  top: 15.35%;
+  width: 66.2%;
+  height: 26.1%;
+}
+.last {
+  left: 2.96%;
+  top: 42.9%;
+  width: 50.9%;
+  height: 34.7%;
+}
+.underline {
+  position: absolute;
+  left: 1.94%;
+  top: 74.8%;
+  width: 39%;
+  height: 8.6%;
+  z-index: 4;
+  color: var(--red);
+  mask-image: var(--ink);
+}
+.underline path {
+  stroke-dasharray: 1;
+  animation: draw 0.85s ease-out both 0.22s;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.metal {
+  background: url(/chrome.webp) no-repeat center/100% 100%;
+  position: absolute;
+  z-index: 2;
+  top: 5.3%;
+  left: 8.2%;
+  width: 75%;
+  height: 90.2%;
+  transform: translate(calc(var(--dx) * -6), calc(var(--dy) * -6)) rotate(var(--angle, 0deg));
+  transition: transform 0.68s ease-out;
+}
+/* Keep the windows aligned with the type as the ribbon moves.
+   Only its front curve passes over the second line. */
+.collage {
+  --after-o: 20.5%;
+  --before-d: 62.55%;
+  --between: 42.2%;
+  --before-k: 24.8%;
+  --turn: 23%;
+}
+.woven,
+.sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+.woven {
+  clip-path: inset(var(--turn) 0 calc(100% - var(--between)));
+  mask: linear-gradient(
+    90deg,
+    #000 var(--after-o),
+    transparent var(--after-o) var(--before-d),
+    #000 var(--before-d)
+  );
+}
+.sweep {
+  clip-path: inset(var(--between) 0 0 var(--before-k));
+}
+.sweep .metal {
+  clip-path: polygon(0 32%, 20% 47.5%, 26% 53.3%, 32% 56.4%, 38% 59%, 58% 61%, 100% 70%, 100% 100%, 0 100%);
+}
+.portrait,
+.speed,
+.jot,
+.drop {
+  position: absolute;
+}
+.portrait,
+.drop {
+  transition:
+    transform 0.62s var(--motion),
+    left 0.85s var(--motion),
+    top 0.85s var(--motion),
+    width 0.85s var(--motion),
+    rotate 0.72s var(--motion),
+    translate 0.65s var(--motion);
+  transform: translate(calc(var(--dx) * var(--depth)), calc(var(--dy) * var(--depth)))
+    rotate(var(--lean, 0deg));
+}
+.portrait {
+  --depth: 5;
+  z-index: 6;
+  left: 62%;
+  top: 33.8%;
+  width: 31%;
+  height: 57%;
+  transform-origin: 50% 92%;
+  rotate: -4deg;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0.7cqw 1.1cqw 0.44cqw #23150f55);
+}
+.portrait.pulling {
+  transition: none;
+}
+.ear {
+  position: absolute;
+  left: 61%;
+  top: 29%;
+  width: 28%;
+  height: 27%;
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+.ear:active {
+  cursor: grabbing;
+}
+.hint {
+  position: absolute;
+  left: 92%;
+  top: 23%;
+  rotate: -9deg;
+  font: 700 2.65cqw/1 var(--hand);
+  white-space: nowrap;
+  filter: drop-shadow(1px 0 var(--ivory)) drop-shadow(-1px 0 var(--ivory)) drop-shadow(0 1px var(--ivory))
+    drop-shadow(0 -1px var(--ivory));
+}
+.hint svg {
+  position: absolute;
+  top: 95%;
+  right: 57%;
+  width: 6.8cqw;
+  height: auto;
+  rotate: 2deg;
+}
+.equalizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22cqw;
+  width: 45%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #101017de;
+  opacity: 0;
+  transition: opacity 0.2s;
+  rotate: 6deg;
+}
+.equalizer i {
+  background: white;
+  width: 7%;
+  height: 48%;
+  border-radius: 10px;
+  animation: wave 0.5s ease-in-out infinite alternate;
+}
+.equalizer i:nth-child(even) {
+  animation-delay: -0.45s;
+}
+.equalizer i:nth-child(3) {
+  animation-delay: -0.2s;
+}
+.playing .equalizer {
+  opacity: 1;
+}
+@keyframes wave {
+  from {
+    transform: scaleY(0.18);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.speed {
+  left: 77%;
+  width: 7.6%;
+  top: 21%;
+  z-index: 4;
+}
+.jot {
+  left: 58%;
+  top: 44%;
+  width: 5.3%;
+}
+.below {
+  left: 40.8%;
+  top: 81%;
+  width: 4.5%;
+  z-index: 4;
+}
+.drop {
+  --depth: 8;
+  z-index: 5;
+  aspect-ratio: 1.56;
+  rotate: -34deg;
+  border-radius: 60% 47% 56% 45%;
+  box-shadow:
+    inset 0 0 0 1px #837562,
+    inset 0 0 0 2px #fffc,
+    inset 1px -3px 4px #47393899,
+    0 0.25em 0.23em #40200038;
+  background:
+    radial-gradient(ellipse 39% 23% at 48% 22%, #fff 30%, transparent 99%),
+    radial-gradient(ellipse 32% 31% at 70% 38%, #1027d7, transparent 50%),
+    radial-gradient(ellipse 58% 41% at 55% 15%, #b1cdf1 42%, #fff 54%, #403a41 69%, #151119 86%, transparent),
+    linear-gradient(176deg, #f1e2ce, #16121c 36%, #201713 46%, #fbebd5 50%, #887363 80%, #dbccc2 92%);
+}
+.high {
+  left: 72.5%;
+  top: 31%;
+  width: 4.25%;
+}
+.low {
+  left: 64%;
+  top: 91%;
+  width: 4.6%;
+}
+[data-scene='1'] .portrait {
+  rotate: 5deg;
+  left: 60%;
+}
+[data-scene='1'] .metal {
+  --angle: 3deg;
+}
+[data-scene='1'] .high {
+  top: 16%;
+  left: 88%;
+}
+[data-scene='2'] .portrait {
+  rotate: -8deg;
+  left: 63%;
+  top: 33%;
+}
+[data-scene='2'] .metal {
+  --angle: -3deg;
+}
+[data-scene='2'] .high {
+  left: 53%;
+  top: 54%;
+}
+
+.sun,
+.orbit {
+  position: absolute;
+  transform: translate(calc(-13 * var(--dx)), calc(-13 * var(--dy)));
+  transition:
+    transform 0.75s ease-out,
+    left 0.9s,
+    top 0.9s,
+    scale 0.9s;
+}
+.orbit {
+  left: 48%;
+  top: 14%;
+  width: 55%;
+  height: 83%;
+}
+.sun {
+  left: 74%;
+  top: 22%;
+  width: 20%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #ff4810 1px, transparent 1.25px) 0 0/4px 4px,
+    linear-gradient(150deg, #ff4810 17%, #ff643200 82%);
+  mask-image: var(--ink);
+  rotate: -12deg;
+}
+[data-scene='1'] .sun {
+  left: 54%;
+  top: 45%;
+  scale: 0.85;
+}
+[data-scene='2'] .sun {
+  left: 66%;
+  top: 31%;
+  scale: 1.45;
+}

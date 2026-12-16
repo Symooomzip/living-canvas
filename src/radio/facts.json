@@ -1,0 +1,21 @@
+{
+  "projects": {
+    "lora-codegen-finetuning": "Mohammed’s team fine-tuned 0.73% of CodeGen-350M’s weights with LoRA on 16,750 examples. Each comparison keeps the prompt, settings and seed the same. Live prompts run on AWS and can take a minute to wake up.",
+    "fasl": "Mohammed wrote code that checks every quote and number against ten official Moroccan laws. In its first configuration, Fasl quoted the expected article on 30 of 34 answerable questions. The current model order hasn’t been re-tested yet.",
+    "customer-lifetime-value": "Mohammed built the Python ETL pipeline for more than 9 million sales records and about 105,000 customers, used RFM features and K-Means to find segments, and brought the results together in Power BI. The churn model scored 0.81 ROC-AUC. The screens use anonymized demo data.",
+    "student-behavior-detection-yolov8": "The team recorded and annotated 430 classroom photos with 4,271 boxes. Mohammed later rebuilt the pipeline with separate training, validation and test splits to avoid data leakage. Faces in the examples are blurred.",
+    "qalb": "Mohammed ported a PyTorch network to JavaScript, so ECGs never leave the browser. Across 200 ECGs, the two versions differed by at most 0.004. Qalb is an educational tool.",
+    "ask-the-warehouse": "The first LoRA pilot scored 4 out of 80. Version 3, trained on 11,832 examples across 1,026 schemas, scored 71 out of 80 on the English and French evaluation. With a schema hint, one retry and lenient scoring, it reached 73 out of 80. The live model can take about 40 seconds to wake up.",
+    "nouba": "Each staff action has a unique ID, and a SQLite transaction checks the current ticket before the queue moves on. WebSockets keep the desk, the waiting room and customers’ phones in sync.",
+    "souk-pulse": "Mohammed built a Python pipeline for official HCP price data. Three.js draws the dishes and spices in code. The map uses official indices; the recipe costs are estimates.",
+    "mecatrack-captures": "In the French demo, open ticket 48 as the mechanic, then switch to the owner view to see its photos. The public repository documents the app with screenshots.",
+    "big-data-bi-project": "Mohammed combined news, Reddit and Twitter data with economic indicators in MongoDB, scored the text with VADER and TextBlob, and built four Power BI views. The analysis measures correlations, not causes.",
+    "oil-spill-detection-ml": "Mohammed compared five segmentation architectures. VMUNet led with 0.8769 validation IoU, and a Gradio interface shows the predicted mask beside the original image."
+  },
+  "education": "Mohammed earned a master’s in Data Science & Artificial Intelligence in 2026 and a bachelor’s in Applied Computer Science in 2024, both at Mundiapolis University in Casablanca.",
+  "languages": "Mohammed speaks Arabic, Moroccan Darija, French and English. He’s based in Casablanca and open to working with teams around the world.",
+  "profile": "Mohammed is a data scientist and AI engineer in Casablanca. He started in full-stack development and now builds the data pipelines, models and interfaces behind tools people can use.",
+  "stack": "Mohammed uses Python and PyTorch for machine learning, SQL and Power BI for analytics, and React and TypeScript for interfaces. The Toolkit keyboard links each tool to a project.",
+  "llms": "Mohammed has three language-model projects: Ask the Warehouse, where a LoRA-tuned model writes SQL; CodeGen OS, a LoRA fine-tune of a code model; and Fasl, which answers questions on Moroccan law with checked citations.",
+  "dislogIntro": "Which customers are likely to leave? During his Data Scientist internship at Dislog Group, Mohammed connected a sales warehouse to churn, segmentation and lifetime value models."
+}

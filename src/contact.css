@@ -1,0 +1,880 @@
+/* 07 · Contact · The Final Letter. Desktop sizes are reference pixels scaled by --r (about.css). */
+.letterSec {
+  --ink-blue: #2533e2;
+  --vermilion: #fa4109;
+  position: relative;
+  height: max(100svh, 680px);
+  overflow: clip; /* The flight stays inside the section */
+  scroll-snap-align: start;
+}
+.letterSec h2 {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--r) * 40);
+  top: calc(var(--r) * 106);
+  width: calc(var(--r) * 820);
+  height: calc(var(--r) * 192);
+  margin: 0;
+}
+.letterSec h2 svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--blue);
+  transform: skewX(-11deg);
+  mask-image: var(--ink);
+  mask-size: 385px;
+}
+.letterSec h2 text {
+  font-family: Anton, Impact, sans-serif;
+  font-size: 2048px;
+}
+.ltBrush {
+  position: absolute;
+  z-index: 4;
+  left: calc(var(--r) * 45);
+  top: calc(var(--r) * 284);
+  width: calc(var(--r) * 715);
+  height: calc(var(--r) * 70);
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 6;
+  stroke-linecap: round;
+  mask-image: var(--ink);
+  pointer-events: none;
+}
+.ltBrush path {
+  stroke-dasharray: 1;
+  animation: draw 0.7s 0.2s ease-out both;
+}
+.ltBrush path + path {
+  animation-delay: 0.8s;
+  animation-duration: 0.4s;
+}
+
+/* Left column */
+.ltIntro {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--r) * 46);
+  top: calc(var(--r) * 396);
+  width: calc(var(--r) * 640);
+}
+.ltAvail {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 20);
+  margin: 0;
+  font: 500 calc(var(--r) * 24) / 1 var(--mono);
+  letter-spacing: 0.33em;
+  text-transform: uppercase;
+}
+.ltAvail i {
+  width: calc(var(--r) * 22);
+  height: calc(var(--r) * 22);
+  border-radius: 50%;
+  background: #5fd629;
+  box-shadow: 0 0 0 calc(var(--r) * 4) #5fd62930;
+}
+.ltIntro h3 {
+  margin: calc(var(--r) * 36) 0 0;
+  font-size: calc(var(--r) * 53);
+  line-height: 1.13;
+  font-weight: 860;
+  letter-spacing: -0.05em;
+}
+.ltEmail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 16);
+  margin: calc(var(--r) * 40) 0 0;
+  font-size: calc(var(--r) * 35);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.ltEmail a:hover {
+  color: var(--blue);
+}
+.ltEmail button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.ltEmail button:hover {
+  color: var(--blue);
+}
+.ltEmail button svg {
+  width: calc(var(--r) * 32);
+  height: calc(var(--r) * 32);
+  min-width: 20px;
+  min-height: 20px;
+}
+.ltEmailLine {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: calc(var(--r) * 470);
+  height: calc(var(--r) * 18);
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 4;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.ltCopied {
+  position: absolute;
+  left: 0;
+  top: calc(100% + var(--r) * 22);
+  font: 500 max(12px, calc(var(--r) * 15)) / 1 var(--mono);
+  letter-spacing: 0.06em;
+}
+.ltLinks {
+  display: flex;
+  gap: calc(var(--r) * 56);
+  margin: calc(var(--r) * 50) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ltLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  font-size: calc(var(--r) * 28);
+  font-weight: 560;
+  border-bottom: 2px solid;
+}
+.ltLinks a:hover {
+  color: var(--blue);
+}
+.ltLinks svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.2;
+  transition: transform 0.2s;
+}
+.ltLinks a:hover svg {
+  transform: translate(2px, -2px);
+}
+.ltCv.pill {
+  margin-top: calc(var(--r) * 50);
+  font-size: calc(var(--r) * 29);
+  min-height: max(44px, calc(var(--r) * 58));
+  padding: 0 calc(var(--r) * 36);
+}
+
+/* The stage: 900 × 740 units */
+.ltStage {
+  position: absolute;
+  z-index: 5;
+  left: calc(100% - var(--r) * 893);
+  top: calc(var(--r) * 196);
+  width: calc(var(--r) * 900);
+  aspect-ratio: 900 / 740;
+  container-type: inline-size;
+  /* Paper sliding into the pocket is clipped at the envelope's bottom edge (690 of 740) */
+  clip-path: inset(-40% -30% 6.76% -30%);
+}
+.ltStage > * {
+  position: absolute;
+}
+.ltMini {
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.phase-folding .ltMini,
+.phase-flying .ltMini,
+.phase-done .ltMini {
+  opacity: 0;
+}
+.ltMiniTrail {
+  position: absolute;
+  left: 15%;
+  top: -9.5%;
+  width: 46%;
+}
+.ltMiniPlane {
+  position: absolute;
+  left: 57%;
+  top: -15.5%;
+  width: 29%;
+  aspect-ratio: 998 / 574;
+  filter: drop-shadow(0.4cqw 1.2cqw 0.9cqw #5a2c0e40);
+}
+.ltStar {
+  position: absolute;
+  left: 86%;
+  top: -10%;
+  width: 4.6%;
+}
+
+/* Letter */
+.ltPaper {
+  --tilt: -4deg;
+  z-index: 3;
+  left: 9.67%;
+  top: 7.03%;
+  width: 80%;
+  aspect-ratio: 1448 / 1086;
+  container-type: inline-size;
+  transform-origin: 50% 0;
+  transform: rotate(var(--tilt));
+  will-change: transform;
+}
+.ltPaper.packed {
+  visibility: hidden;
+}
+.ltSlices {
+  display: none;
+}
+.ltSheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0.3cqw 0.7cqw 0.8cqw #5a2c0e45);
+  pointer-events: none;
+}
+/* Paper units: 720 across */
+.ltForm {
+  --u: calc(100cqw / 720);
+  position: relative;
+  padding: calc(var(--u) * 46) calc(var(--u) * 92) 0 calc(var(--u) * 68);
+}
+.ltDear {
+  position: relative;
+  width: max-content;
+  margin: 0;
+  font: 600 calc(var(--u) * 46) / 1 var(--hand);
+  rotate: -3deg;
+}
+.ltDear svg {
+  position: absolute;
+  left: 22%;
+  bottom: calc(var(--u) * -10);
+  width: 72%;
+  height: calc(var(--u) * 12);
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.ltField {
+  margin-top: calc(var(--u) * 12);
+}
+.ltDear + .ltField {
+  margin-top: calc(var(--u) * 22);
+}
+.ltField label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: max(14px, calc(var(--u) * 21));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ltErr {
+  color: #c62200;
+  font-size: max(13px, calc(var(--u) * 17));
+  font-weight: 650;
+}
+.ltField input,
+.ltField textarea {
+  display: block;
+  width: 100%;
+  height: calc(var(--u) * 38);
+  min-height: 36px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid var(--ink-blue);
+  border-radius: 0;
+  background: transparent;
+  font: 500 max(16px, calc(var(--u) * 22)) / 1.3 'DM Sans Variable', sans-serif;
+  color: var(--black);
+  outline: none;
+}
+.ltField textarea {
+  height: calc(var(--u) * 62);
+  min-height: 52px;
+  resize: none;
+}
+.ltField input:focus-visible,
+.ltField textarea:focus-visible {
+  background: #2533e20d;
+  border-bottom-width: 3px;
+  outline: 3px solid #ff4a11;
+  outline-offset: 2px;
+}
+.ltField.invalid input,
+.ltField.invalid textarea {
+  border-bottom-color: #c62200;
+}
+.ltSend {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: calc(var(--u) * 20) auto 0;
+  min-height: max(44px, calc(var(--u) * 60));
+  padding: 0 calc(var(--u) * 34);
+  border-radius: 40em;
+  background: var(--vermilion);
+  color: white;
+  font-size: max(16px, calc(var(--u) * 29));
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  box-shadow: 0 calc(var(--u) * 5) calc(var(--u) * 10) #9b2a0640;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.ltSend:hover {
+  background: #e23500;
+  transform: translateY(-1px);
+}
+.ltSend:active {
+  transform: scale(0.97);
+}
+.ltSend svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.3;
+}
+.ltSend[aria-disabled] {
+  cursor: progress;
+}
+
+/* Envelope body: (35, 320), 830 × 370 */
+.ltEnv {
+  left: 3.89%;
+  top: 43.24%;
+  width: 92.22%;
+  height: 50%;
+}
+.ltFold,
+.ltFaceClip {
+  position: absolute;
+  inset: 0;
+}
+.ltEnv:not(.folding) .ltFold,
+.ltEnv:not(.folding) .ltFaceClip {
+  display: contents; /* At rest the parts interleave with the letter */
+}
+.ltEnv svg,
+.ltSealWrap {
+  position: absolute;
+  pointer-events: none;
+}
+.ltBack,
+.ltPocket {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ltBack {
+  z-index: 1;
+  filter: drop-shadow(0.4cqw 1.4cqw 1.4cqw #5a2c0e45);
+}
+.ltPocket {
+  z-index: 4;
+  filter: drop-shadow(0 -0.3cqw 0.6cqw #2a145036);
+}
+/* Anchored by its long edge to the top of the body; at rest it stands up behind the paper */
+.ltFlap {
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 81.08%;
+  transform-origin: 50% 0;
+  transform: perspective(1400px) rotateX(180deg);
+  /* z-index switches at the edge-on instant, halfway through the swing */
+  transition:
+    transform 0.34s cubic-bezier(0.45, 0, 0.4, 1),
+    z-index 0s 0.17s;
+}
+.ltEnv.closed .ltFlap,
+.ltFlap.shut {
+  z-index: 6;
+  transform: perspective(1400px) rotateX(0deg);
+}
+.ltSealWrap,
+.ltSeal {
+  z-index: 7;
+  left: 50%;
+  top: 78%;
+  width: 17%;
+  aspect-ratio: 870 / 887;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0.2cqw 0.6cqw 0.5cqw #4a160540);
+}
+.ltSealImg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Folding: the face loses two corners, which turn over on diagonal hinges */
+.ltEnv.folding .ltFold {
+  transform-origin: 50% 50%;
+}
+.ltCorner {
+  position: absolute;
+  z-index: 8;
+  left: 77.7%;
+  width: 22.3%;
+  height: 50%;
+  transform-style: preserve-3d;
+}
+.ltCorner.top {
+  top: 0;
+  transform-origin: 0 0;
+}
+.ltCorner.bottom {
+  top: 50%;
+  transform-origin: 0 100%;
+}
+.ltCornerBack,
+.ltCornerFront {
+  position: absolute;
+  inset: 0;
+}
+.ltCorner.top > * {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.ltCorner.bottom > * {
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.ltCornerBack {
+  background:
+    linear-gradient(160deg, #fffaf0, #efe2cb),
+    #f6ecdb;
+}
+.ltCornerFront {
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+.ltCornerFace {
+  position: absolute;
+  left: -348.43%;
+  width: 448.43%;
+  height: 200%;
+}
+.ltCorner.bottom .ltCornerFace {
+  top: -100%;
+}
+.ltCornerFace .ltBack,
+.ltCornerFace .ltSeal {
+  filter: none;
+}
+.phase-flying .ltEnv,
+.phase-done .ltEnv {
+  visibility: hidden;
+}
+
+/* The flight, over the whole section */
+.ltSky {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none;
+}
+.ltTrail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ltTrailPath {
+  fill: none;
+  stroke: #171313;
+  stroke-width: 3.5;
+  stroke-dasharray: 8 9;
+  stroke-linecap: round;
+}
+.phase-idle .ltTrail,
+.phase-sending .ltTrail,
+.phase-folding .ltTrail {
+  display: none;
+}
+.phase-done .ltTrail {
+  opacity: 0;
+  transition: opacity 0.8s 0.2s;
+}
+.ltFlyer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--r) * 250);
+  min-width: 120px;
+  aspect-ratio: 998 / 574;
+  offset-anchor: 98.4% 2.8%;
+  offset-rotate: auto;
+  visibility: hidden;
+}
+.phase-flying .ltFlyer {
+  visibility: visible;
+}
+/* The sprite's nose points up-right; turn it about the nose so it flies along the path */
+.ltFlyerPlane {
+  width: 100%;
+  height: 100%;
+  transform-origin: 98.4% 2.8%;
+  transform: rotate(20deg);
+  filter: drop-shadow(0 6px 6px #5a2c0e40);
+}
+
+/* Result and status */
+.ltResult {
+  z-index: 9;
+  left: 6%;
+  top: 40%;
+  width: 88%;
+  display: grid;
+  place-items: center;
+}
+.ltHand {
+  margin: 0;
+  font: 600 7.2cqw / 1.05 var(--hand);
+  text-align: center;
+  rotate: -3deg;
+  clip-path: inset(-25% -12% -25% -12%);
+  animation: ltWrite 1.3s steps(26) both;
+}
+@keyframes ltWrite {
+  from {
+    clip-path: inset(-25% 112% -25% -12%);
+  }
+}
+.ltStatus {
+  position: absolute;
+  z-index: 10;
+  left: calc(100% - var(--r) * 857);
+  width: calc(var(--r) * 830);
+  top: calc(var(--r) * 888);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 44px;
+  font: 500 max(13px, calc(var(--r) * 16)) / 1.35 var(--mono);
+  outline: none;
+}
+.ltStatus p {
+  margin: 0;
+  flex: 1 1 260px;
+}
+.ltStatus.error p {
+  color: #b31f00;
+}
+.ltSim {
+  opacity: 0.6;
+}
+.ltStatusActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ltStatusActions a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid;
+}
+.ltRetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 40em;
+  background: var(--black);
+  color: white;
+  font: 700 max(14px, calc(var(--r) * 18)) / 1 'DM Sans Variable', sans-serif;
+}
+.ltRetry:hover {
+  background: var(--blue);
+}
+.ltRetry svg {
+  width: 1em;
+  height: 1em;
+}
+.phase-done .ltStatus {
+  justify-content: center;
+  text-align: center;
+}
+.phase-done .ltStatus p {
+  flex-basis: 100%;
+}
+
+/* Footer */
+.ltFooter {
+  position: absolute;
+  z-index: 6;
+  left: calc(var(--r) * 32);
+  right: calc(var(--r) * 30);
+  bottom: 0;
+  height: calc(var(--r) * 50);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 2px solid var(--black);
+  font: 500 max(12px, calc(var(--r) * 20)) / 1 var(--mono);
+}
+.ltFooter p {
+  margin: 0;
+}
+.ltFooter a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+}
+.ltFooter a:hover {
+  color: var(--blue);
+}
+.ltFooter svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* Keep the submit button above the envelope at compact desktop widths. */
+@media (min-width: 761px) and (min-aspect-ratio: 9/10) {
+  @container (max-width: 555px) {
+    .ltForm { padding-top: calc(var(--u) * 33); }
+    .ltField input { min-height: 26px; }
+    .ltField textarea { min-height: 40px; }
+    .ltSend { min-height: 36px; margin-top: calc(var(--u) * 14); }
+  }
+}
+/* Phones: links, then a straight, taller letter over its envelope */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .letterSec {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--head) + 18px) 5cqw 0;
+  }
+  .letterSec h2 {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 82%;
+    height: 19cqw;
+    margin-left: 3%;
+  }
+  .ltBrush {
+    left: 6%;
+    top: calc(var(--head) + 18px + 18cqw);
+    width: 74%;
+    height: 6cqw;
+  }
+  .ltIntro {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin-top: 10cqw;
+  }
+  .ltAvail {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .ltAvail i {
+    width: 14px;
+    height: 14px;
+  }
+  .ltIntro h3 {
+    margin-top: 18px;
+    font-size: clamp(26px, 7.6cqw, 40px);
+  }
+  .ltEmail {
+    margin-top: 20px;
+    font-size: clamp(17px, 5.2cqw, 26px);
+    gap: 6px;
+  }
+  .ltEmail a {
+    overflow-wrap: anywhere;
+  }
+  .ltEmailLine {
+    width: 86%;
+    height: 10px;
+  }
+  .ltCopied {
+    top: calc(100% + 14px);
+    font-size: 12px;
+  }
+  .ltLinks {
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 30px;
+  }
+  .ltLinks a {
+    font-size: 18px;
+  }
+  .ltCv.pill {
+    margin-top: 20px;
+    font-size: 17px;
+    min-height: 50px;
+    padding: 0 24px;
+  }
+  .ltStage {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    aspect-ratio: auto;
+    margin-top: 26cqw;
+    display: flex;
+    flex-direction: column;
+    clip-path: inset(-60cqw -10cqw 0 -10cqw);
+  }
+  .ltStage > * {
+    position: relative;
+  }
+  .ltMini {
+    position: absolute;
+    inset: auto 0 auto 0;
+    top: -24cqw;
+    height: 22cqw;
+  }
+  .ltMiniTrail {
+    left: 0;
+    top: 2cqw;
+    width: 64%;
+  }
+  .ltMiniPlane {
+    left: 58%;
+    top: -2cqw;
+    width: 34%;
+  }
+  .ltStar {
+    left: 93%;
+    top: 0;
+    width: 6%;
+  }
+  .ltPaper {
+    --tilt: 0deg;
+    left: auto;
+    top: auto;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  .ltForm {
+    --u: calc(100cqw / 380);
+    padding: 34px 26px 33cqw 22px;
+  }
+  .ltDear {
+    font-size: 30px;
+  }
+  .ltField label {
+    font-size: 15px;
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .ltSheet {
+    display: none;
+  }
+  .ltSlices {
+    display: block;
+    position: absolute;
+    inset: 0;
+    filter: drop-shadow(1px 3px 4px #5a2c0e45);
+    pointer-events: none;
+  }
+  .ltSlices svg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+  }
+  .ltSlices .top {
+    top: 0;
+    aspect-ratio: 1448 / 450;
+  }
+  .ltSlices .bottom {
+    bottom: 0;
+    aspect-ratio: 1448 / 496;
+  }
+  .ltSlices .mid {
+    top: calc(100cqw * 450 / 1448 - 1px);
+    bottom: calc(100cqw * 496 / 1448 - 1px);
+    height: auto;
+  }
+  .ltErr {
+    font-size: 13px;
+  }
+  .ltField input {
+    height: 44px;
+  }
+  .ltField textarea {
+    height: 76px;
+  }
+  .ltSend {
+    margin-top: 20px;
+    min-height: 52px;
+    padding: 0 24px;
+    font-size: 19px;
+  }
+  .ltEnv {
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 830 / 370;
+    margin-top: -30cqw;
+  }
+  .ltResult {
+    position: absolute;
+    left: 0;
+    top: auto;
+    bottom: 12%;
+    width: 100%;
+  }
+  .ltHand {
+    font-size: 9cqw;
+  }
+  /* Once it has flown, the note takes the letter's place */
+  .phase-done .ltPaper,
+  .phase-done .ltEnv {
+    display: none;
+  }
+  .phase-done .ltResult {
+    position: relative;
+    bottom: auto;
+    padding: 10cqw 0 2cqw;
+  }
+  .ltStatus {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .ltFlyer {
+    width: 34vw;
+  }
+  .ltFooter {
+    position: relative;
+    left: auto;
+    right: auto;
+    height: auto;
+    margin-top: 36px;
+    padding: 6px 0 10px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ltFlap {
+    transition: none;
+  }
+  .ltHand {
+    animation: none;
+  }
+}

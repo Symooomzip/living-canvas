@@ -1,0 +1,122 @@
+[
+  {
+    "key": "Q",
+    "name": "Python",
+    "group": "Data Science",
+    "copy": "I built a Python pipeline to turn sales transactions into customer segments and churn predictions.",
+    "highlight": "9M+",
+    "caption": "sales records processed at Dislog",
+    "href": "#projects/customer-lifetime-value",
+    "source": "Portfolio · Dislog internship, 2026"
+  },
+  {
+    "key": "W",
+    "name": "PyTorch",
+    "group": "AI",
+    "copy": "I compared five segmentation models to trace the edges of oil spills in aerial imagery.",
+    "highlight": "0.8769",
+    "caption": "validation IoU with VMUNet",
+    "href": "#projects/oil-spill-detection-ml",
+    "source": "https://github.com/Symooomzip/oil-spill-detection-ml"
+  },
+  {
+    "key": "E",
+    "name": "pandas",
+    "group": "Data Science",
+    "copy": "I used pandas to read ECG metadata and match patient labels to signal arrays for Qalb.",
+    "highlight": "500",
+    "caption": "patient cases in the learning app",
+    "href": "#projects/qalb",
+    "source": "https://github.com/Symooomzip/qalb/blob/main/pipeline/make_ecgs.py"
+  },
+  {
+    "key": "R",
+    "name": "SQL",
+    "group": "Data Science",
+    "copy": "I built a SQL Server warehouse that brought customer transactions together for lifetime value analysis.",
+    "highlight": "105K",
+    "caption": "customers, approximately",
+    "href": "#projects/customer-lifetime-value",
+    "source": "Portfolio · Customer Lifetime Value case study"
+  },
+  {
+    "key": "A",
+    "name": "React",
+    "group": "Full Stack",
+    "copy": "I built the review interface for a classroom vision model, from still images to live video.",
+    "highlight": "3",
+    "caption": "input modes covering photos, video and webcam",
+    "href": "#projects/student-behavior-detection-yolov8",
+    "source": "https://github.com/Symooomzip/student-behavior-detection-yolov8"
+  },
+  {
+    "key": "S",
+    "name": "TypeScript",
+    "group": "Full Stack",
+    "copy": "I used TypeScript to connect the workshop, front desk and owner through one repair ticket.",
+    "highlight": "3",
+    "caption": "staff roles in the MécaTrack demo",
+    "href": "#projects/mecatrack-captures",
+    "source": "https://github.com/Symooomzip/mecatrack-captures"
+  },
+  {
+    "key": "D",
+    "name": "Node.js",
+    "group": "Full Stack",
+    "copy": "I used Node.js on the web side of a debt collection project during my first Dislog internship.",
+    "highlight": "2024",
+    "caption": "software development internship at Dislog",
+    "href": "#experience/software",
+    "source": "Portfolio · Dislog internship, 2024"
+  },
+  {
+    "key": "F",
+    "name": ".NET",
+    "group": "Full Stack",
+    "copy": "I built a desktop tool that spotted inconsistent driver route assignments and corrected them in SQL Server.",
+    "highlight": "SQL Server",
+    "caption": "direct database integration at Dislog",
+    "href": "#experience/software",
+    "source": "Portfolio · Dislog internship, 2024"
+  },
+  {
+    "key": "Z",
+    "name": "Docker",
+    "group": "DevOps",
+    "copy": "I packaged CodeGen and its adapter for AWS Lambda, including the base weights in the container so startup needs no model download.",
+    "highlight": "350M",
+    "caption": "base model packaged for CPU inference",
+    "href": "#projects/lora-codegen-finetuning",
+    "source": "https://github.com/Symooomzip/lora-codegen-finetuning/blob/main/deploy/Dockerfile"
+  },
+  {
+    "key": "X",
+    "name": "GitHub",
+    "group": "DevOps",
+    "copy": "I set up GitHub Actions to test and build Ask the Warehouse before publishing it to GitHub Pages.",
+    "highlight": "CI/CD",
+    "caption": "automated checks and publishing",
+    "href": "#projects/ask-the-warehouse",
+    "source": "https://github.com/Symooomzip/ask-the-warehouse/blob/main/.github/workflows/pages.yml"
+  },
+  {
+    "key": "C",
+    "name": "Git",
+    "group": "DevOps",
+    "copy": "I use the main branch to publish updates to Souk Pulse. Each push triggers a new Vercel deployment.",
+    "highlight": "main",
+    "caption": "production branch for Souk Pulse",
+    "href": "#projects/souk-pulse",
+    "source": "https://github.com/Symooomzip/souk-pulse"
+  },
+  {
+    "key": "V",
+    "name": "Power BI",
+    "group": "Data Science",
+    "copy": "I built views that connect financial news and social sentiment with market volatility.",
+    "highlight": "4",
+    "caption": "dashboard views for market analysis",
+    "href": "#projects/big-data-bi-project",
+    "source": "https://github.com/Symooomzip/big-data-bi-project"
+  }
+]

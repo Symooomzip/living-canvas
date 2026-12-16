@@ -1,0 +1,167 @@
+/* The join has no layout height. Its timeline is 50% when the cut between
+   the two sections crosses the middle of the viewport. No wheel handlers. */
+.sectionJoin { display: none; }
+
+/* Keep the sticky links legible when the artwork passes underneath. */
+.aboutView > header::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: 0 -6% -20%;
+  background: linear-gradient(#faf3e7f5, #faf3e7ec 68%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.aboutView) { scroll-snap-type: none; }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html:has(.aboutView) {
+      scroll-snap-type: none;
+      scroll-behavior: smooth;
+    }
+    .aboutView > header::before {
+      animation: navPaper linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 5svh;
+    }
+    .aboutView > section {
+      view-timeline-name: --page;
+    }
+    .sectionJoin {
+      display: block;
+      position: relative;
+      height: 0;
+      z-index: 9;
+      pointer-events: none;
+      user-select: none;
+      view-timeline-name: --seam;
+    }
+    .sectionJoin > * {
+      position: absolute;
+      width: 100%;
+      left: 0;
+      animation: seamFade linear both;
+      animation-timeline: --seam;
+    }
+    .sectionJoin .paperLift {
+      left: -5%;
+      width: 110%;
+      height: min(34vw, 40svh);
+      top: max(-18vw, -21svh);
+      background: url(/transitions/tear.webp) center/100% 100% no-repeat;
+      mask-image: linear-gradient(transparent 21%, black 47%);
+      transform-origin: center;
+      animation-name: peelBack;
+    }
+    .sectionJoin .inkFlow {
+      height: min(24vw, 32svh);
+      top: max(-9vw, -12svh);
+      stroke: var(--red);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 5;
+      mask-image: var(--ink);
+      mask-size: 385px;
+    }
+    .inkFlow path {
+      stroke-dasharray: 1;
+      animation: traceInk linear both;
+      animation-timeline: --seam;
+    }
+    .inkFlow > path:nth-child(2) {
+      stroke-width: 1.4;
+      opacity: .8;
+      animation-range: 4% 98%;
+    }
+    .inkFlow .inkTip { animation-name: drawTip; }
+    .sectionJoin .projectInk {
+      /* End of .underline at 74.8% + 8.6% * 61/80 of the hero. */
+      top: -18.6425svh;
+      height: 30.64svh;
+      overflow: visible;
+      stroke-width: 5.6;
+    }
+    .projectInk .shortSignature { display: none; }
+    .projectInk .inkFlash { animation-name: inkFlash; stroke-width: 4; }
+    @media (max-aspect-ratio: 13/10), (max-height: 520px) {
+      .sectionJoin .projectInk { top: 0; height: min(21vw, 11svh); }
+      .projectInk .signature { display: none; }
+      .projectInk .shortSignature { display: block; }
+      .projectInk path { vector-effect: non-scaling-stroke; stroke-width: clamp(2.4px, .36vw, 4px); }
+    }
+    /* Move display type separately from physical objects. The carousel's
+       3D transforms, cover sizes and pointer targets stay under its control. */
+    .aboutView :is(.turntable h2, .aboutHead, .experience > h2, .toolkit > h2, .certs > h2, .letterSec > h2) {
+      animation: headlineIn linear backwards;
+      animation-timeline: --page;
+      animation-range: entry 6% entry 78%;
+    }
+    .aboutView :is(.aboutHead, .toolkit > h2, .letterSec > h2) {
+      --entry-x: -7vw;
+    }
+    .aboutView :is(.reveal, .reelArt, .toolkit .stage, .crArt, .ltStage) {
+      animation: objectIn linear backwards;
+      animation-timeline: --page;
+      animation-range: entry 10% entry 87%;
+    }
+    .aboutView :is(.reelArt, .crArt) { --entry-angle: -5deg; }
+    .aboutView :is(.brush, .exBrush, .tkBrush, .crBrush, .ltBrush) path {
+      animation: underlineIn linear both;
+      animation-timeline: --page;
+      animation-range: entry 38% entry 78%;
+    }
+    .aboutView :is(.brush, .exBrush, .tkBrush, .crBrush, .ltBrush) path + path {
+      animation-range: entry 54% entry 85%;
+    }
+    @media (max-width: 760px), (max-aspect-ratio: 9/10) {
+      .sectionJoin .inkFlow { stroke-width: 8; }
+      .sectionJoin .paperLift { height: 50vw; top: -23vw; }
+    }
+  }
+}
+@keyframes navPaper {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes seamFade {
+  0%, 10%, 91%, 100% { opacity: 0; }
+  29%, 72% { opacity: 1; }
+}
+@keyframes traceInk {
+  0%, 13% { stroke-dashoffset: 1; }
+  48%, 59% { stroke-dashoffset: 0; }
+  91%, 100% { stroke-dashoffset: -1; }
+}
+@keyframes drawTip {
+  0%, 48% { stroke-dashoffset: 1; }
+  54%, 89% { stroke-dashoffset: 0; }
+  95%, 100% { stroke-dashoffset: -1; }
+}
+@keyframes inkFlash {
+  0%, 52% { stroke-dashoffset: 1; opacity: 0; }
+  57%, 61% { stroke-dashoffset: 0; opacity: 1; }
+  70%, 100% { stroke-dashoffset: -1; opacity: 0; }
+}
+@keyframes peelBack {
+  0%, 11% { opacity: 0; transform: translateY(2%) rotate(1deg) scaleY(.12); }
+  34% { opacity: 1; transform: translateY(9%) rotate(3deg) scaleY(.45); }
+  52% { opacity: 1; transform: translateY(13%) rotate(2deg) scaleY(.58); }
+  73% { opacity: 1; transform: translateY(9%) rotate(1deg) scaleY(.4); }
+  87%, 100% { opacity: 0; transform: translateY(1%) scaleY(.12); }
+}
+@keyframes headlineIn {
+  from { translate: var(--entry-x, 7vw) 5svh; }
+  65% { translate: calc(var(--entry-x, 7vw) * .14) .7svh; }
+  to { translate: 0 0; }
+}
+@keyframes objectIn {
+  from { scale: .92; rotate: var(--entry-angle, 4deg); }
+  65% { scale: .988; rotate: calc(var(--entry-angle, 4deg) * .15); }
+  to { scale: 1; rotate: 0deg; }
+}
+@keyframes underlineIn {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}

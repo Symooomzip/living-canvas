@@ -1,0 +1,618 @@
+/* 04 · My Toolkit. Desktop sizes are reference pixels (1586 × 992) scaled by --r from about.css. */
+.toolkit {
+  --motion: cubic-bezier(0.2, 0.88, 0.27, 1.1);
+  position: relative;
+  height: max(100svh, 600px);
+  scroll-snap-align: start;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.toolkit h2 {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--r) * 80);
+  top: calc(var(--r) * 95);
+  width: calc(var(--r) * 950);
+  height: calc(var(--r) * 172);
+  margin: 0;
+  rotate: -1deg;
+  transform: skewX(-9deg);
+}
+.toolkit h2 svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--blue);
+  mask-image: var(--ink);
+  mask-size: 385px;
+}
+.toolkit h2 text {
+  font-family: Anton, Impact, sans-serif;
+  font-size: 2048px;
+  letter-spacing: -30px;
+  font-kerning: none;
+}
+
+/* Ink marks */
+.tkMarks > * {
+  position: absolute;
+  pointer-events: none;
+}
+.tkBrush {
+  z-index: 4;
+  left: calc(var(--r) * 440);
+  top: calc(var(--r) * 257);
+  width: calc(var(--r) * 620);
+  height: calc(var(--r) * 50);
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  mask-image: var(--ink);
+}
+.tkStar {
+  left: calc(var(--r) * 1122);
+  top: calc(var(--r) * 157);
+  width: calc(var(--r) * 140);
+  translate: -50% -50%;
+  rotate: 10deg;
+  color: var(--red);
+  overflow: visible;
+  mask-image: var(--ink);
+}
+.tkCross {
+  left: calc(var(--r) * 15);
+  top: calc(var(--r) * 100);
+  width: calc(var(--r) * 40);
+}
+.toolkit .corner {
+  position: absolute;
+  width: calc(var(--r) * 18);
+  aspect-ratio: 1;
+  border: 0 solid var(--black);
+}
+.toolkit .corner.tr {
+  right: calc(var(--r) * 27);
+  top: calc(var(--r) * 111);
+  border-width: 2px 2px 0 0;
+}
+.toolkit .corner.bl {
+  left: calc(var(--r) * 22);
+  bottom: calc(var(--r) * 34);
+  border-width: 0 0 2px 2px;
+}
+.toolkit .corner.br {
+  right: calc(var(--r) * 24);
+  bottom: calc(var(--r) * 34);
+  border-width: 0 2px 2px 0;
+}
+.toolkit .squiggle {
+  position: absolute;
+  pointer-events: none;
+  left: calc(-400 / 1402 * 100%);
+  top: 0;
+  width: calc(480 / 1402 * 100%);
+  height: calc(320 / 1122 * 100%);
+  color: var(--blue);
+  z-index: 2;
+}
+.note {
+  margin: 0;
+  left: calc(var(--r) * 30 + (100% - var(--r) * 1586) * .28);
+  top: calc(var(--r) * 585);
+  font: 600 calc(var(--r) * 44) / 0.95 var(--hand);
+  rotate: -14deg;
+}
+.note svg {
+  width: calc(var(--r) * 105);
+  margin: calc(var(--r) * 4) 0 0 calc(var(--r) * 38);
+  rotate: 8deg;
+  overflow: visible;
+}
+
+/* Shared coordinate system for artwork, key silhouettes and control targets. */
+.stage {
+  position: absolute;
+  z-index: 5;
+  left: calc(var(--r) * 122 + (100% - var(--r) * 1586) * .22);
+  top: calc(var(--r) * 248);
+  width: min(59%, calc(var(--r) * 928 + (100% - var(--r) * 1586) * .42));
+  height: calc(var(--r) * 700);
+}
+.deck {
+  position: absolute;
+  inset: 0;
+}
+.deck:focus-visible {
+  outline: 3px solid var(--red);
+  border-radius: 10%;
+}
+.housing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(calc(var(--r) * 20) calc(var(--r) * 31) calc(var(--r) * 21) #54260962)
+          drop-shadow(1px calc(var(--r) * 8) calc(var(--r) * 6) #431d0845);
+}
+.housing img {
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(to right, transparent .4%, black 3.6%);
+}
+.receipt {
+  position: absolute;
+  z-index: 0;
+  background:
+    linear-gradient(#fffdf6ee, #f6eedfee),
+    var(--paper);
+  box-shadow: 0 2px 8px #3a2a1a33;
+  clip-path: polygon(0 4%, 4% 0, 8% 4%, 12% 0, 16% 4%, 20% 0, 24% 4%, 28% 0, 32% 4%, 36% 0, 40% 4%, 44% 0, 48% 4%, 52% 0, 56% 4%, 60% 0, 64% 4%, 68% 0, 72% 4%, 76% 0, 80% 4%, 84% 0, 88% 4%, 92% 0, 96% 4%, 100% 0, 100% 100%, 0 100%);
+  container-type: inline-size;
+  rotate: -6deg;
+  opacity: 0;
+  transition:
+    opacity 0.5s,
+    translate 0s 0.5s;
+}
+.receipt div {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  padding: 5cqw 6cqw;
+  font: 500 4.7cqw/1.25 var(--mono);
+}
+.receipt b {
+  font: 800 8cqw/1 'DM Sans Variable', sans-serif;
+  letter-spacing: -0.04em;
+}
+.receipt code {
+  font: inherit;
+  white-space: nowrap;
+  color: var(--blue);
+}
+.receipt small {
+  font-size: 4.6cqw;
+  opacity: 0.7;
+}
+.receipt.out {
+  opacity: 1;
+  translate: 0 -105%;
+  transition: translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+/* The overlay shares the original camera angle and lighting with the deck. */
+.toolkit :is(.key, .space, .arrow, .knob) {
+  position: absolute;
+  z-index: 10;
+  container-type: inline-size;
+  border-radius: 18%;
+}
+.toolkit :is(.key, .space, .arrow, .knob)::after {
+  content: '';
+  position: absolute;
+  inset: min(0px, calc(50% - 22px));
+}
+.toolkit :is(.key, .space, .arrow):focus-visible {
+  outline-offset: 1px;
+}
+.toolkit .key.on { z-index: 16; }
+.toolkit .key.on.topRow {
+  --lift: 2% -38%;
+}
+.toolkit .key.on {
+  --lift: 0% -18%;
+}
+.toolkit :is(.well, .cap) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.toolkit .well {
+  opacity: 0;
+  transition: opacity 90ms 130ms;
+}
+.toolkit .cap {
+  /* The housing already includes sharp resting keys. Paint a second copy only in motion. */
+  visibility: hidden;
+  transition: translate .23s var(--motion), filter .2s, visibility 0s .23s;
+  transform-origin: 50% 50%;
+}
+
+.toolkit :is(.on, :hover, :active) > .cap {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.toolkit .glow {
+  mix-blend-mode: screen;
+  opacity: .95;
+}
+.toolkit .tint {
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+.toolkit .key.on .well,
+.toolkit :is(.key, .space, .arrow):active .well {
+  opacity: 1;
+  transition-delay: 0s;
+}
+.toolkit .key.on .cap {
+  translate: var(--lift);
+  filter: drop-shadow(0 calc(7 * var(--r)) calc(5 * var(--r)) #371b0a88);
+}
+
+.toolkit .key.on .cap image { clip-path: var(--rim); pointer-events: visiblePainted; cursor: pointer; }
+.toolkit .keyRays {
+  position: absolute;
+  pointer-events: none;
+  width: 39%;
+  left: 60%;
+  bottom: 138%;
+  color: var(--red);
+  mask-image: var(--ink);
+  animation: swapIn .28s var(--motion) both;
+}
+@media (hover: hover) {
+  .toolkit :is(.key:not(.on), .arrow, .space):hover .cap {
+    translate: 0 -3%;
+    filter: brightness(1.05) drop-shadow(0 3px 2px #26140380);
+  }
+  .toolkit :is(.key, .arrow, .space):hover .well {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+.toolkit .keyHint {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  font: 500 11cqw/1 var(--mono);
+  color: #634227;
+  opacity: 0;
+  pointer-events: none;
+  transition: translate .23s var(--motion);
+}
+.toolkit .on .keyHint { translate: 0 -1.5em; }
+.toolkit .topRow.on .keyHint { translate: 0 -3.3em; }
+.toolkit .space .keyHint {
+  font-size: 4cqw;
+  top: 42%;
+  color: white;
+}
+.toolkit:has(:focus-visible) .keyHint { opacity: 1; }
+.toolkit .knob {
+  touch-action: none;
+  cursor: grab;
+  border-radius: 50%;
+}
+.toolkit .knob:active { cursor: grabbing; }
+/* Only the blue face turns; the knurled wall stays put. */
+.dialFace {
+  position: absolute;
+  left: 8%;
+  top: 7%;
+  width: 84%;
+  height: 73%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from -20deg,
+    #fff0 0deg,
+    #ffffff70 18deg,
+    #fff0 42deg,
+    #fff0 180deg,
+    #ffffff3a 200deg,
+    #fff0 222deg
+  );
+  mix-blend-mode: screen;
+  transition: rotate 0.38s var(--motion);
+}
+.dialFace.turning {
+  transition: none;
+}
+.dialFace i {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 6%;
+  height: 24%;
+  translate: -50% 0;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 0 6px #fff, 0 0 2px #0006;
+}
+.led {
+  position: absolute;
+  z-index: 40;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 calc(var(--r) * 12) #7cf02acc;
+  pointer-events: none;
+}
+
+/* Spacebar secret */
+.deck.wave .tint {
+  animation: wave 0.6s var(--d) ease-out both;
+}
+@keyframes wave {
+  35% {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.deck.wave .led {
+  animation: blink 0.42s 2 steps(1);
+}
+@keyframes blink {
+  50% {
+    background: #1d3a0b;
+    box-shadow: none;
+  }
+}
+
+/* Evidence */
+.evidence {
+  position: absolute;
+  z-index: 3;
+  left: 68.7%;
+  top: calc(var(--r) * 272);
+  width: 29.5%;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.count {
+  display: flex;
+  gap: calc(var(--r) * 26);
+  margin: 0;
+  font: 500 calc(var(--r) * 23) / 1 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.swap {
+  animation: swapIn 0.34s var(--motion) both;
+}
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--r) * 14);
+  }
+}
+.evidence h3 {
+  margin: calc(var(--r) * 16) 0 0 calc(var(--r) * -4);
+  font-size: calc(var(--r) * var(--fit));
+  line-height: 1;
+  font-weight: 860;
+  letter-spacing: -0.058em;
+  white-space: nowrap;
+}
+.evidence h3 span {
+  color: var(--red);
+}
+.copy {
+  margin: calc(var(--r) * 16) 0 0;
+  font-size: calc(var(--r) * 31.5);
+  line-height: 1.15;
+  font-weight: 540;
+  letter-spacing: -0.012em;
+}
+.evidence hr {
+  margin: calc(var(--r) * 26) 0 0;
+  border: 0;
+  border-top: 2px solid var(--black);
+}
+.practice {
+  margin: calc(var(--r) * 16) 0 0;
+  font: 500 calc(var(--r) * 21) / 1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.result {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 34);
+  margin-top: calc(var(--r) * 22);
+  min-height: calc(var(--r) * 120);
+}
+.result strong {
+  position: relative;
+  flex: none;
+  margin-left: calc(var(--r) * 24);
+  min-width: calc(var(--r) * 110);
+  text-align: center;
+  font: 400 calc(var(--r) * var(--fit)) / 1 Anton, Impact, sans-serif;
+  color: var(--blue);
+  letter-spacing: -0.01em;
+  transform: skewX(-8deg);
+  white-space: nowrap;
+}
+.result strong b {
+  display: block;
+  font-weight: inherit;
+  mask-image: var(--ink);
+  mask-size: 300px;
+}
+.result svg {
+  position: absolute;
+  inset: -22% -16% -26% -20%;
+  width: 136%;
+  height: 148%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.result path,
+.tkBrush path {
+  stroke-dasharray: 1;
+  animation: draw 0.6s 0.12s ease-out both;
+}
+.tkBrush path + path {
+  animation-delay: 0.6s;
+  animation-duration: 0.35s;
+}
+.result span {
+  overflow-wrap: anywhere;
+  font-size: calc(var(--r) * 30);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 540;
+}
+.cta.pill {
+  margin-top: calc(var(--r) * 30);
+  font-size: calc(var(--r) * 29.5);
+  min-height: calc(var(--r) * 56);
+  padding: 0 calc(var(--r) * 32);
+}
+
+/* Instructions and sound */
+.tkStrip {
+  position: absolute;
+  z-index: 3;
+  left: calc(var(--r) * 60);
+  right: calc(var(--r) * 60);
+  bottom: 0;
+  height: calc(var(--r) * 64);
+  border-top: 2px solid var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 calc(var(--r) * 21) / 1 var(--mono);
+  letter-spacing: 0.04em;
+}
+.tkStrip p {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 0 calc(var(--r) * 20);
+}
+.tkStrip kbd {
+  font: inherit;
+}
+.tkStrip svg {
+  width: 1.9em;
+  height: 1.9em;
+  stroke-width: 1.6;
+}
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 44px;
+  padding: 0 calc(var(--r) * 10);
+  white-space: nowrap;
+  font: inherit;
+  letter-spacing: 0.04em;
+}
+.sound:hover,
+.sound[aria-pressed='true'] {
+  color: var(--blue);
+}
+
+/* Retain clearance for the footer on longer skill descriptions. */
+@media (min-width: 761px) and (aspect-ratio > 9/10) {
+  .toolkit .compact .copy { font-size: calc(var(--r) * 28); }
+  .toolkit .compact .result span { font-size: calc(var(--r) * 26); }
+  .toolkit .compact hr { margin-top: calc(var(--r) * 20); }
+}
+
+/* Phones: headline, keyboard, then the evidence */
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .toolkit {
+    --head: 86px;
+    min-height: 100svh;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--head) + 18px) 5cqw 0;
+  }
+  .toolkit h2 {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 90%;
+    height: 16cqw;
+  }
+  .tkBrush {
+    left: 38%;
+    top: calc(var(--head) + 18px + 17cqw);
+    width: 56%;
+    height: 4cqw;
+  }
+  .tkStar {
+    left: auto;
+    right: -5cqw;
+    top: calc(var(--head) + 22px);
+    width: 13cqw;
+  }
+  .tkCross,
+  .toolkit .corner,
+  .note {
+    display: none;
+  }
+  .stage {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 106%;
+    height: auto;
+    aspect-ratio: 1402 / 1122;
+    margin: 6cqw -3% 0;
+  }
+  .evidence {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin-top: 4cqw;
+  }
+  .count,
+  .practice {
+    font-size: max(13px, calc(var(--r) * 23));
+  }
+  .copy {
+    font-size: max(17px, calc(var(--r) * 31.5));
+  }
+  .result strong {
+    margin-left: 7cqw;
+  }
+  .result span {
+    font-size: max(16px, calc(var(--r) * 30));
+  }
+  .cta.pill {
+    font-size: 17px;
+    min-height: 50px;
+    padding: 0 24px;
+    margin-bottom: 8cqw;
+  }
+  .tkStrip {
+    position: relative;
+    left: auto;
+    right: auto;
+    height: auto;
+    margin-top: auto;
+    padding: 10px 0 16px;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .tkStrip p {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit :is(.cap, .well, .keyHint, .receipt, .dialFace) {
+    transition: none;
+  }
+  .toolkit :is(.tint, .led, .keyRays, .swap, .result path, .tkBrush path) {
+    animation: none;
+  }
+}
