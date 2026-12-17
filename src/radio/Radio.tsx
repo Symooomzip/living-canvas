@@ -5,8 +5,8 @@ import roles from '../roles.json'
 import { answer, covers, prompts, type Answer } from './portfolio'
 import { askWorker } from './client'
 import { cards, findCard } from './knowledge'
-import { emptyMemory, remember, shortcut, contextualFallback, language } from './conversation'
-import type { RadioResult } from './protocol'
+import { emptyMemory, remember, shortcut, contextualFallback, replyLanguage } from './conversation'
+import type { RadioResult, ReplyType } from './protocol'
 import './radio.css'
 
 function Wave() {
@@ -60,7 +60,7 @@ function fromEvidence(result: RadioResult): Answer {
   return { text: result.text, link, label, project: index < 0 ? undefined : index }
 }
 
-type Turn = { question: string; reply?: Answer; ai?: boolean; ids?: string[] }
+type Turn = { question: string; reply?: Answer; ai?: boolean; ids?: string[]; type?: ReplyType }
 
 function suggestionsFor(reply:Answer) {
   return cards.filter(c=>c.link===reply.link).slice(0,1).map(c=>c.id)
@@ -144,20 +144,24 @@ export function Radio({ hidden }: { hidden: boolean }) {
   useEffect(() => {
     if (!pending) return
     const controller = new AbortController()
-    const memory=turns.slice(0,-1).reduce((m,t)=>remember(m,t.question,t.ids ?? []),emptyMemory)
+    const memory=turns.slice(0,-1).reduce((m,t)=>remember(m,t.question,t.ids ?? [],t.reply?.text,t.type),emptyMemory)
     const direct=shortcut(last.question,memory)
     const remote = endpoint && !direct && !prompts.includes(last.question)
     const timer = window.setTimeout(async () => {
       const result = remote ? await askWorker(endpoint, last.question, controller.signal,fetch,memory) : undefined
       if (controller.signal.aborted) return
       const previous = turns.slice(0,-1).reverse().find(t => t.reply?.project !== undefined)
-      const cited=result?.cards.length ? result : undefined
-      const selected=direct ?? cited ?? contextualFallback(last.question,memory)
+      // The AI's own reply wins, including small talk and clarifying questions.
+      // Then the follow-up rules ("another one", "compare them"). "unknown" shows a fixed
+      // message; no reply at all (Worker down or every provider rejected) uses the local guide.
+      const spoken=result && result.type!=='unknown' ? result : undefined
+      const selected=direct ?? spoken ?? contextualFallback(last.question,memory,result?.type==='unknown')
       const reply = selected ? (selected.cards.length ? fromEvidence(selected) : {text:selected.text})
-        : result ? {text:missing[language(last.question)],link:'#contact',label:'Ask Mohammed'}
+        : result ? {text:missing[replyLanguage(last.question,memory)],link:'#contact',label:'Ask Mohammed'}
         : answer(last.question,previous?.reply?.project)
       const ids=selected?.cards ?? suggestionsFor(reply)
-      setTurns(current=>current===turns ? [...turns.slice(0,-1), { ...last, reply, ids, ai: !!cited }] : current)
+      const type:ReplyType=selected?.type ?? (result ? 'unknown' : 'answer')
+      setTurns(current=>current===turns ? [...turns.slice(0,-1), { ...last, reply, ids, type, ai: !!spoken && selected===spoken }] : current)
     }, remote || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 620)
     return () => { clearTimeout(timer); controller.abort() }
   }, [pending, turns])
@@ -204,7 +208,7 @@ export function Radio({ hidden }: { hidden: boolean }) {
                   <p dir="auto">{turn.reply.text}</p>
                   <Ticket reply={turn.reply} close={close}/>
                   {turn.ids?.filter((id,j,ids)=>j>0 && ids.findIndex(other=>findCard(other)?.link===findCard(id)?.link)===j)
-                    .map(id=><Ticket key={id} reply={fromEvidence({text:'',cards:[id]})} close={close}/>)}
+                    .map(id=><Ticket key={id} reply={fromEvidence({type:'answer',text:'',cards:[id]})} close={close}/>)}
                 </div> : <div className="mfPending">Printing…</div>}
               </div>)}
             </div>
@@ -213,7 +217,7 @@ export function Radio({ hidden }: { hidden: boolean }) {
                 <button key={q} onClick={() => ask(q)}>{q}<ArrowUpRight size={17}/></button>)}
             </div>}
           </div>
-          {endpoint && <small className="mfPrivacy">AI providers may receive your question and two recent questions. Leave out personal details.</small>}
+          {endpoint && <small className="mfPrivacy">AI providers may receive your question and the last four questions and replies. Leave out personal details.</small>}
           <form className="mfForm" onSubmit={e => {e.preventDefault();ask(draft)}}>
             <input ref={input} dir="auto" aria-label="Ask a question" maxLength={300} value={draft}
               placeholder={turns.length ? 'Ask a follow-up…' : 'Ask a question…'}

@@ -11,7 +11,7 @@ const env = { SITE_ORIGIN: origin, RADIO_ENABLED: 'true', QUOTA_SECRET:'test',
   RADIO_DB:{prepare:()=>({bind:()=>({first:async()=>({reserved:1})})})} }
 const keys = { ...env, GROQ_API_KEY:'a', OPENROUTER_API_KEY:'b', GEMINI_API_KEY:'c' }
 const question = 'Where did he use Docker?'
-const valid = { text:'Mohammed packaged CodeGen for AWS Lambda.', cards:['skill:docker'] }
+const valid = { type:'answer', text:'Mohammed packaged CodeGen for AWS Lambda.', cards:['skill:docker'] }
 const completion = value => Response.json({ choices: [{ message: { content: JSON.stringify(value) } }] })
 const signal = new AbortController().signal
 const post = (data, from = origin) => new Request(url, {
@@ -82,8 +82,8 @@ test('deadline covers even an unresponsive AI binding', async () => {
 })
 test('unsupported questions produce one fixed reply without retries', async () => {
   let n=0
-  const result=await generate(keys,question,signal,async()=>{ n++;return completion({text:'unsupported',cards:[]}) })
-  assert.equal(result.text,unknownReply)
+  const result=await generate(keys,question,signal,async()=>{ n++;return completion({type:'unknown',text:'',cards:[]}) })
+  assert.deepEqual(result,{type:'unknown',text:unknownReply,cards:[]})
   assert.equal(n,1)
 })
 test('reject links, invented numbers, duplicate IDs and unexpected fields', () => {

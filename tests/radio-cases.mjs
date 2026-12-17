@@ -45,5 +45,6 @@ export const shortcuts=[
   ['Qui est Mohammed ?', 'profile'],['من هو محمد؟', 'profile'],['شكون محمد؟','profile'],
   ['another one','project:student-behavior-detection-yolov8'],
   ['compare those two','project:student-behavior-detection-yolov8','project:oil-spill-detection-ml'],
-  ['tell me more about it','result:student-behavior-detection-yolov8'],
+  // Phase 3: "it" right after comparing two projects is ambiguous, so the radio asks which one (no cards).
+  ['tell me more about it'],
 ]

@@ -1,0 +1,468 @@
+{
+  "_about": "Reviewed facts for MF. RADIO's portfolio graph. Every project lists where its facts come from. 'credit' is solo only when the source names Mohammed as the only author; otherwise team or unstated. Leave a field out rather than guess. Reviewed 2026-12-16. 'topics' are non-unique tags used to find projects by subject; 'companies' lists the spellings visitors use for each employer.",
+  "projects": {
+    "qalb": {
+      "aliases": [
+        "qalb",
+        "قلب",
+        "heart",
+        "ecg",
+        "electrocardiogram",
+        "cardiology",
+        "9alb",
+        "l9alb",
+        "coeur",
+        "electrocardiogramme",
+        "cardiologie"
+      ],
+      "context": "Personal project; the README does not state a course or client.",
+      "credit": {
+        "kind": "unstated",
+        "detail": "The README describes the work as 'we' and lists no authors."
+      },
+      "architecture": "A small 1D residual network in PyTorch (1.5 million parameters) reads a 12-lead ECG and looks for five findings: normal, atrial fibrillation, left and right bundle branch block, and signs of a heart attack. Its weights became a 3 MB file that about 40 lines of plain JavaScript read on the visitor's own device, so there is no AI server. The site uses Vite, JavaScript and Three.js.",
+      "data": "Trained on PTB-XL 1.0.3 (German ECGs, patients kept in separate folds). The 500 practice ECGs all come from the held-out test fold, each checked by a doctor.",
+      "evaluation": [
+        "Tested once on 2,198 ECGs from 1,904 unseen patients (PTB-XL fold 10): mean average precision 0.906, against 0.884 for a simple baseline model. The gain per finding is small, 0.001 to 0.043.",
+        "Tested again, unchanged, on 42,960 ECGs from two hospitals in China: mean average precision of the four findings 0.880, a tie with the simple model (0.886).",
+        "The model can answer 'not sure'; it does so for at least one finding on 46% of the German test ECGs.",
+        "The JavaScript version matches PyTorch within 0.004 on 200 ECGs. That checks the port, not the model's accuracy."
+      ],
+      "limitations": [
+        "For learning only, not a medical tool; no doctor has checked the explanations yet.",
+        "In China, its 'yes' to atrial fibrillation was right only 54% of the time after weighting, mostly confusing other fast atrial rhythms.",
+        "The electrical path and wall motion in the 3D heart are drawn, not measured on these patients."
+      ],
+      "deployment": "The site runs on Vercel. The two-player duel runs on Cloudflare Durable Objects. The model runs in the visitor's browser.",
+      "languages": "English, French and Arabic",
+      "source": "README of github.com/Symooomzip/qalb",
+      "topics": [
+        "healthcare",
+        "medical",
+        "health",
+        "deep learning",
+        "neural network"
+      ]
+    },
+    "ask-the-warehouse": {
+      "aliases": [
+        "ask the warehouse",
+        "warehouse",
+        "text-to-sql",
+        "text to sql",
+        "sql model",
+        "qwen",
+        "entrepot",
+        "texte vers sql"
+      ],
+      "context": "The README does not state a course or client.",
+      "credit": {
+        "kind": "unstated",
+        "detail": "Written in the first person; no authors section."
+      },
+      "architecture": "A browser page on GitHub Pages sends a sales question in English or French to a FastAPI gateway on AWS Lambda. llama.cpp serves Qwen2.5-Coder-0.5B-Instruct, quantized to 4 bits, on a CPU, with a LoRA adapter switched on per request. A guard allows one SELECT or WITH statement, then SQLite runs it read-only in the visitor's browser and shows a table and a chart. If SQLite rejects the query, the error becomes a schema hint and the model gets one retry.",
+      "data": "LoRA v3 trained on 11,832 synthetic English and French questions over 1,026 invented schemas, generated and execution-checked, on a 6 GB GTX 1060. The warehouse it queries is fictional.",
+      "evaluation": [
+        "40 hand-written questions in English and French (80 variants), scored by running the SQL: base model 6/80, base model with three examples 13/80, first LoRA pilot 4/80, LoRA v3 71/80, or 73/80 with the schema-hint retry under lenient scoring.",
+        "The first fine-tune did not help because its public training data was mostly single-table, so it never learned to join tables."
+      ],
+      "limitations": [
+        "Only the SQLite dialect.",
+        "The warehouse is invented, so it says nothing about a real company.",
+        "A query that runs is not necessarily the right answer.",
+        "Scores come from 40 cases, so differences of one or two answers are noise.",
+        "The test's question types overlap with training; it measures transfer to a new schema, not to new kinds of questions."
+      ],
+      "deployment": "Site on GitHub Pages, model on AWS Lambda. Lambda scales to zero, so the first question after a quiet period takes about 40 seconds.",
+      "source": "README of github.com/Symooomzip/ask-the-warehouse",
+      "topics": [
+        "llm",
+        "language model",
+        "fine-tuning",
+        "lora",
+        "nlp",
+        "generative ai",
+        "sql"
+      ]
+    },
+    "lora-codegen-finetuning": {
+      "aliases": [
+        "codegen os",
+        "codegen",
+        "code generation",
+        "lora codegen",
+        "codegen-350m",
+        "generation de code"
+      ],
+      "context": "Academic group project (Group 6) for the course 'Model Adaptation, Efficient Fine-Tuning and Deployment of LLMs', master's in Data Science and AI at Mundiapolis University, Casablanca.",
+      "credit": {
+        "kind": "team",
+        "detail": "Group 6; the README does not give the team size."
+      },
+      "architecture": "Salesforce CodeGen-350M-mono with a LoRA adapter (rank 32, alpha 64, on the attention projection), trained with Hugging Face PEFT in FP16 for 6 epochs on 16,750 Python instruction examples. 2,621,440 of 359,333,888 parameters were trainable (0.73%); the adapter is 10.5 MB. CodeGen OS, a retro desktop, compares base and LoRA answers with the same prompt, settings and seed.",
+      "evaluation": [
+        "Final evaluation loss 0.7038.",
+        "Six recorded comparisons: answers starting with a function definition went from 0/6 to 6/6, and answers passing Python's syntax check from 0/6 to 2/6. These are selected examples with one seed each."
+      ],
+      "limitations": [
+        "Only the evaluation loss was measured; the quality of the generated code has not been benchmarked (no HumanEval).",
+        "A syntax check does not show that the code is correct.",
+        "Custom prompts run on a CPU; the first request after a quiet period takes about a minute."
+      ],
+      "deployment": "The desktop and recorded runs are on GitHub Pages. Custom prompts run in an AWS Lambda container (eu-north-1, CPU).",
+      "source": "README of github.com/Symooomzip/lora-codegen-finetuning",
+      "topics": [
+        "llm",
+        "language model",
+        "fine-tuning",
+        "lora",
+        "generative ai"
+      ]
+    },
+    "fasl": {
+      "aliases": [
+        "fasl",
+        "فصل",
+        "moroccan law",
+        "law",
+        "legal assistant",
+        "droit marocain",
+        "قانون",
+        "assistant juridique",
+        "loi marocaine"
+      ],
+      "context": "Personal project.",
+      "credit": {
+        "kind": "solo",
+        "detail": "The README lists Mohammed Fakir as the author."
+      },
+      "architecture": "An AI assistant for questions on Moroccan law in French, Arabic, Darija and English. It searches ten official laws (more than 5,000 articles). After the model writes an answer, ordinary code checks that every quote is in the article word for word and every number is in the quoted paragraph; a sentence that fails is removed. Four AI services answer in turn when one is busy: Groq, OpenRouter, Google Gemini, then Cloudflare Workers AI. Built with Cloudflare Workers, Workers AI and Durable Objects; the laws were prepared with Python.",
+      "evaluation": [
+        "A 42-question exam in three languages, written before tuning, with expected articles fixed in advance: the right article was among those given to the AI for 33 of 34 answerable questions, the answer quoted the expected article for 30 of 34, and Fasl stayed silent on 8 of 8 questions its laws cannot answer.",
+        "That was the first run, with Cloudflare's AI writing; the current provider order has not been re-tested. The expected articles were chosen by the author, not a lawyer."
+      ],
+      "limitations": [
+        "Fasl is an AI, not a lawyer.",
+        "The 2024 Family code reform is not included; article 573 of the Code of obligations is the 2021 version.",
+        "Arabic PDF text is repaired automatically, so a few words may be damaged.",
+        "A checked quote proves the words are in the law, not that the AI understood them."
+      ],
+      "deployment": "The site runs on Vercel and the API on Cloudflare Workers, with a limit of 200 questions a day overall and 15 per visitor.",
+      "source": "README of github.com/Symooomzip/fasl",
+      "topics": [
+        "llm",
+        "language model",
+        "rag",
+        "legal",
+        "nlp",
+        "generative ai",
+        "chatbot"
+      ]
+    },
+    "nouba": {
+      "aliases": [
+        "nouba",
+        "نوبة",
+        "queue",
+        "ticket queue",
+        "waiting line",
+        "file d'attente",
+        "file d attente",
+        "ticket"
+      ],
+      "context": "The README does not state a course or client.",
+      "credit": {
+        "kind": "unstated",
+        "detail": "No authors section."
+      },
+      "architecture": "A live ticket queue for a barber, clinic or office: customers scan a QR code, take a number and follow it in the browser, with no account, phone number or name. It runs on a Cloudflare Worker with Durable Objects and SQLite. Each staff action carries a random command ID, and one SQLite transaction checks permissions and the current ticket before the queue moves. Hibernating WebSockets push updates to the desk, the waiting-room screen and phones, with no polling. Lock-screen alerts use Web Push with an empty body, so push services never see the shop or the number.",
+      "evaluation": [
+        "Simulated only: over 2,100 synthetic days, the wait-time estimate missed by 11.08 minutes on average, against 14.49 minutes for a simple baseline. Its interval covered 53.95% of actual waits."
+      ],
+      "limitations": [
+        "Alerts have been tested in desktop Chrome, not yet on a real phone.",
+        "No real shop data, production load test, formal accessibility audit or printer check yet.",
+        "Actual Cloudflare usage has not been measured."
+      ],
+      "deployment": "Runs on the Cloudflare Workers Free plan.",
+      "languages": "English, French, Arabic and Darija",
+      "source": "README of github.com/Symooomzip/nouba",
+      "topics": [
+        "real-time",
+        "websockets",
+        "queue management",
+        "web app"
+      ]
+    },
+    "souk-pulse": {
+      "aliases": [
+        "souk pulse",
+        "souk",
+        "نبض السوق",
+        "prices",
+        "inflation",
+        "harira",
+        "hcp",
+        "prix",
+        "inflation au maroc"
+      ],
+      "context": "Personal project.",
+      "credit": {
+        "kind": "solo",
+        "detail": "The README lists Mohammed Fakir as the author."
+      },
+      "architecture": "A 3D data story about consumer prices in Morocco since 2017. A Python pipeline downloads the official HCP files and writes three small JSON files. Three.js draws the dishes, spices and tiles in code, with no 3D model files or photos; GSAP ScrollTrigger drives the scrolling; charts and the flat map are hand-written SVG. Built with Vite.",
+      "evaluation": [
+        "From the 2017 average to October 2026, consumer prices rose 21.8% nationally and food 30.7%. Of 18 cities, Guelmim rose most (+29.1%) and Meknès least (+19.5%).",
+        "A pot of harira for four costs about 56 DH today against about 41 DH in 2017, by the project's own estimate."
+      ],
+      "limitations": [
+        "HCP does not publish dish prices by city, so dish costs are estimates; each ingredient is marked with a source or 'estimate'.",
+        "City values for 2018 and 2019 are interpolated."
+      ],
+      "deployment": "Runs on Vercel; each push to main updates the site.",
+      "source": "README of github.com/Symooomzip/souk-pulse",
+      "topics": [
+        "data visualization",
+        "3d",
+        "data story",
+        "economics",
+        "visualization"
+      ]
+    },
+    "mecatrack-captures": {
+      "aliases": [
+        "mecatrack",
+        "mécatrack",
+        "garage",
+        "repair shop",
+        "auto repair",
+        "garage app",
+        "atelier",
+        "reparation auto"
+      ],
+      "context": "A French-language web app for small auto repair garages, built for several garages with a two-month trial and a manually paid subscription.",
+      "credit": {
+        "kind": "unstated",
+        "detail": "No authors section."
+      },
+      "architecture": "An installable web app (PWA). Every car gets a numbered ticket, with before and after photos. The customer signs the amount on a counter tablet. Discounts above 200 MAD or 15% and second-hand parts need the owner's approval. The evening cash close sets fixed costs aside first. It works offline on a mid-range Android phone, with notices also in Darija, and keeps an audit log where nothing is deleted. Built with Next.js 15, React 19, TypeScript, Tailwind CSS, Supabase (PostgreSQL, Auth, Row Level Security), Cloudflare R2 and Vercel.",
+      "limitations": [
+        "The source code is private. The public repository holds only 57 screenshots of a demo garage with fictional data.",
+        "No evaluation or usage figures are published."
+      ],
+      "deployment": "A no-account demo runs on Vercel.",
+      "languages": "French, with notices also in Darija",
+      "source": "README of github.com/Symooomzip/mecatrack-captures",
+      "topics": [
+        "web app",
+        "pwa",
+        "saas",
+        "offline",
+        "business app"
+      ]
+    },
+    "oil-spill-detection-ml": {
+      "aliases": [
+        "oil spill",
+        "oil spill detection",
+        "segmentation",
+        "vmunet",
+        "satellite images",
+        "maree noire",
+        "nappe de petrole",
+        "images satellite"
+      ],
+      "context": "The README does not state a course or client.",
+      "credit": {
+        "kind": "solo",
+        "detail": "The README lists Mohammed Fakir as the author."
+      },
+      "architecture": "PyTorch models trace oil spill regions in satellite and aerial images from a Roboflow dataset (COCO format). Five segmentation architectures were trained with Dice loss and compared; a local Gradio interface shows the predicted mask beside the image.",
+      "evaluation": [
+        "Validation IoU: VMUNet 0.8769, UNet++ 0.8662, TransUNet 0.8454, U-Mamba 0.8444, MultiCBAM 0.8439."
+      ],
+      "limitations": [
+        "The scores are on the validation split; no separate test-set result is published.",
+        "The README's image-classification scores are not used here, because they cannot be checked.",
+        "There is no hosted demo; the interface runs locally."
+      ],
+      "deployment": "Local only (Gradio).",
+      "source": "README of github.com/Symooomzip/oil-spill-detection-ml",
+      "topics": [
+        "computer vision",
+        "image segmentation",
+        "deep learning",
+        "satellite"
+      ]
+    },
+    "student-behavior-detection-yolov8": {
+      "aliases": [
+        "classroom vision",
+        "classroom",
+        "student behavior",
+        "yolo",
+        "yolov8",
+        "behavior detection",
+        "salle de classe",
+        "comportement des eleves"
+      ],
+      "context": "Course project at Mundiapolis University, academic year 2025-2026, supervised by a professor.",
+      "credit": {
+        "kind": "team",
+        "detail": "A team of 8 students. Mohammed maintains the repository and refactored the original notebook into a package."
+      },
+      "architecture": "YOLOv8m (25.9 million parameters) detects five classroom behaviors: concentrating, distracted, hand raised, phone and sleeping. A FastAPI server runs the model behind a React and Vite interface for images, video and a webcam.",
+      "data": "The team staged and filmed classroom scenes, then annotated 425 photos with 4,271 boxes (61% 'concentrating'); 5 more photos are unlabeled.",
+      "evaluation": [
+        "The original run's scores are only an upper bound: augmentation happened before the split, so copies of the same photo could land in training and test. Mohammed rebuilt the pipeline to split first; clean scores are not published yet."
+      ],
+      "limitations": [
+        "Validated on one classroom setup with a fixed front camera.",
+        "'Distracted' and 'sleeping' are the weakest classes.",
+        "A decision aid for teachers, not a surveillance or grading tool."
+      ],
+      "deployment": "Local only.",
+      "source": "README of github.com/Symooomzip/student-behavior-detection-yolov8",
+      "topics": [
+        "computer vision",
+        "object detection",
+        "deep learning",
+        "education"
+      ]
+    },
+    "customer-lifetime-value": {
+      "aliases": [
+        "customer lifetime value",
+        "clv",
+        "churn",
+        "dislog project",
+        "lifetime value",
+        "rfm",
+        "segmentation clients",
+        "valeur vie client",
+        "attrition"
+      ],
+      "context": "Data Scientist internship at Dislog Group, February to July 2026.",
+      "credit": {
+        "kind": "solo",
+        "detail": "The portfolio says Mohammed built the pipeline; the client repository is private."
+      },
+      "architecture": "A Python ETL pipeline loads more than 9 million sales records (about 105,000 customers) into a SQL Server warehouse. RFM features and K-Means group customers into segments, an XGBoost model predicts churn, and Power BI brings the results together.",
+      "evaluation": [
+        "The churn model scored 0.81 ROC-AUC, as reported in the portfolio; the client repository is private, so it cannot be checked independently."
+      ],
+      "limitations": [
+        "The code and data are private.",
+        "The dashboard screens in the portfolio use anonymized demo data."
+      ],
+      "deployment": "Not public. The portfolio shows the dashboard screens with demo data.",
+      "source": "Portfolio (data.ts, roles.json); client repository private",
+      "topics": [
+        "machine learning",
+        "customer analytics",
+        "churn prediction",
+        "business intelligence",
+        "dashboard",
+        "real company"
+      ]
+    },
+    "big-data-bi-project": {
+      "aliases": [
+        "market sentiment",
+        "sentiment",
+        "big data bi",
+        "sentiment analysis",
+        "financial sentiment",
+        "volatility",
+        "sentiment de marche",
+        "analyse de sentiment"
+      ],
+      "context": "M1 Data Science programme at Mundiapolis University, Business Intelligence & Big Data module.",
+      "credit": {
+        "kind": "team",
+        "detail": "Two authors: Mohammed Fakir and a classmate.",
+        "coAuthors": [
+          "Lubabah Hamouch"
+        ]
+      },
+      "highlights": "Mohammed and a classmate combined news, Reddit and Twitter data with economic indicators in MongoDB, scored the text with VADER and TextBlob, and built four Power BI views. The analysis measures correlations, not causes.",
+      "architecture": "News, Reddit and Twitter posts and market data are collected in micro-batches into MongoDB. VADER and TextBlob score the text, and four Power BI views compare sources and time periods.",
+      "evaluation": [
+        "The analysis measures correlations between sentiment and market volatility, not causes."
+      ],
+      "unverified": [
+        "The README says an XGBoost model forecasts volatility from sentiment momentum and volume spikes, but publishes no scores. Do not present it as a result."
+      ],
+      "limitations": [
+        "Correlations, not causes."
+      ],
+      "deployment": "Not hosted; the portfolio shows the four dashboard views.",
+      "source": "README of github.com/Symooomzip/big-data-bi-project",
+      "topics": [
+        "sentiment analysis",
+        "nlp",
+        "business intelligence",
+        "big data",
+        "dashboard"
+      ]
+    }
+  },
+  "roles": {
+    "data": {
+      "aliases": [
+        "data scientist",
+        "second internship",
+        "latest internship",
+        "2026",
+        "dislog 2026",
+        "last internship",
+        "data science",
+        "داتا ساينس",
+        "داتا سيانس"
+      ],
+      "projects": [
+        "customer-lifetime-value"
+      ]
+    },
+    "software": {
+      "aliases": [
+        "first internship",
+        "2024",
+        "dislog 2024",
+        "full stack internship",
+        "debt collection"
+      ],
+      "projects": [],
+      "note": "The debt collection web app and the route-check desktop tool were internal company work; neither is a public project in the portfolio."
+    },
+    "full-stack": {
+      "aliases": [
+        "freelance",
+        "football store",
+        "jersey store",
+        "remote job",
+        "nestjs job"
+      ],
+      "projects": [],
+      "note": "Freelance remote work on a football jersey store; there is no public repository."
+    }
+  },
+  "companies": {
+    "Dislog Group": [
+      "dislog",
+      "ديسلوگ",
+      "ديسلوغ",
+      "ديسلوج",
+      "ديسلوك",
+      "ديسلوق",
+      "ديسلوڭ"
+    ],
+    "Freelance": [
+      "freelance",
+      "freelancer",
+      "independant",
+      "فريلانس"
+    ]
+  }
+}
