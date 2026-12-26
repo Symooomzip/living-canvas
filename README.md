@@ -5,11 +5,11 @@
 
 I built this interactive portfolio so visitors can trace a skill back to the work behind it. Press a key on the toolkit to find a project, spin the career reel to explore a role, or ask MF. RADIO a question in your own words.
 
-[Live portfolio](https://mohammed-fakir.vercel.app/) · [CV](public/cv.pdf) · [Project data](src/data.ts) · [Experience](src/roles.json) · [Assistant evaluations](tests/radio-cases.mjs)
+[Live portfolio](https://mfakir.me/) · [CV](public/cv.pdf) · [Project data](src/data.ts) · [Experience](src/roles.json) · [Assistant evaluations](tests/radio-cases.mjs)
 
 <br clear="right">
 
-[![Living Canvas homepage](public/portfolio-preview.png)](https://mohammed-fakir.vercel.app/)
+[![Living Canvas homepage](public/portfolio-preview.png)](https://mfakir.me/)
 
 ## Explore the portfolio
 
